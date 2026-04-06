@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	<!-- SEO ULTRA OPTIMISÉ -->
+	<title>Politique de Confidentialité | christ en nous</title>
+	<meta name="description" content="Politique de confidentialité du ministère christ en nous. Comment nous collectons, utilisons et protégeons vos données personnelles conformément au RGPD.">
+	<meta name="keywords" content="politique de confidentialité, protection des données, RGPD, cookies, vie privée, données personnelles, christ en nous">
+	<meta name="author" content="christ en nous">
+	<meta name="robots" content="index, follow">
+	
+	<!-- Open Graph -->
+	<meta property="og:title" content="Politique de Confidentialité - christ en nous">
+	<meta property="og:description" content="Notre engagement pour la protection de vos données personnelles">
+	<meta property="og:image" content="images/og-privacy.jpg">
+	<meta property="og:url" content="https://christennous.org/privacy">
+	<meta property="og:type" content="website">
+	
+	<!-- Canonical URL -->
+	<link rel="canonical" href="https://christennous.org/privacy">
+	
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" href="images/favico.png">
+	
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	
+	<!-- CSS -->
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/slicknav.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link href="css/all.css" rel="stylesheet">
+	<link href="css/animate.css" rel="stylesheet">
+	<link href="css/custom.css" rel="stylesheet">
+	
+	<style>
+		:root {
+			--primary: #25D366;
+			--primary-dark: #128C7E;
+			--secondary: #075E54;
+			--dark: #2C3E50;
+			--light: #ECF0F1;
+			--gray: #7F8C8D;
+		}
+		
+		/* Page Header */
+		.page-header {
+			background: linear-gradient(135deg, #191b1abc, #0d0d0d);
+			padding: 120px 0 80px;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.page-header::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: url('images/core-value-img.jpg') repeat;
+			opacity: 0.1;
+			animation: floatBg 20s linear infinite;
+		}
+		
+		@keyframes floatBg {
+			from { transform: translateY(0); }
+			to { transform: translateY(-100px); }
+		}
+		
+		.page-header-box h1 {
+			color: white;
+			font-size: 48px;
+			font-weight: 800;
+			text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+			margin-bottom: 20px;
+			position: relative;
+			z-index: 2;
+		}
+		
+		.page-header-box p {
+			color: rgba(255,255,255,0.9);
+			font-size: 18px;
+			max-width: 700px;
+			margin: 0 auto;
+			position: relative;
+			z-index: 2;
+		}
+		
+		/* Contenu légal */
+		.legal-content {
+			padding: 80px 0;
+			background: #f8f9fa;
+		}
+		
+		.legal-container {
+			background: white;
+			border-radius: 30px;
+			box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+			padding: 50px;
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+		
+		.last-updated {
+			display: inline-block;
+			background: var(--primary);
+			color: white;
+			padding: 8px 20px;
+			border-radius: 50px;
+			font-size: 14px;
+			margin-bottom: 30px;
+		}
+		
+		.legal-section {
+			margin-bottom: 40px;
+			padding-bottom: 30px;
+			border-bottom: 1px solid #e9ecef;
+		}
+		
+		.legal-section:last-child {
+			border-bottom: none;
+			margin-bottom: 0;
+			padding-bottom: 0;
+		}
+		
+		.legal-section h2 {
+			font-size: 28px;
+			font-weight: 700;
+			color: var(--dark);
+			margin-bottom: 20px;
+			display: flex;
+			align-items: center;
+			gap: 15px;
+		}
+		
+		.legal-section h2 i {
+			color: var(--primary);
+			font-size: 32px;
+		}
+		
+		.legal-section h3 {
+			font-size: 20px;
+			font-weight: 600;
+			color: var(--dark);
+			margin: 25px 0 15px;
+		}
+		
+		.legal-section p {
+			color: #4a5568;
+			line-height: 1.8;
+			margin-bottom: 15px;
+			font-size: 16px;
+		}
+		
+		.legal-section ul, .legal-section ol {
+			margin: 20px 0;
+			padding-left: 20px;
+		}
+		
+		.legal-section li {
+			margin-bottom: 10px;
+			color: #4a5568;
+		}
+		
+		.legal-section li strong {
+			color: var(--dark);
+		}
+		
+		.highlight-box {
+			background: #f0f7f0;
+			padding: 25px;
+			border-radius: 15px;
+			border-left: 5px solid var(--primary);
+			margin: 30px 0;
+		}
+		
+		.highlight-box i {
+			color: var(--primary);
+			margin-right: 10px;
+		}
+		
+		.table-of-contents {
+			background: #f8f9fa;
+			padding: 30px;
+			border-radius: 15px;
+			margin: 40px 0;
+		}
+		
+		.table-of-contents h3 {
+			margin-bottom: 20px;
+			color: var(--dark);
+		}
+		
+		.table-of-contents ul {
+			list-style: none;
+			padding: 0;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 10px;
+		}
+		
+		.table-of-contents li a {
+			color: var(--dark);
+			text-decoration: none;
+			padding: 8px 15px;
+			display: block;
+			background: white;
+			border-radius: 8px;
+			transition: all 0.3s ease;
+		}
+		
+		.table-of-contents li a:hover {
+			background: var(--primary);
+			color: white;
+			transform: translateY(-2px);
+		}
+		
+		.table-of-contents li a i {
+			margin-right: 8px;
+			color: var(--primary);
+			transition: all 0.3s ease;
+		}
+		
+		.table-of-contents li a:hover i {
+			color: white;
+		}
+		
+		.rgpd-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			background: #e9ecef;
+			padding: 10px 20px;
+			border-radius: 50px;
+			margin: 20px 0;
+			font-size: 14px;
+		}
+		
+		.rgpd-badge i {
+			color: var(--primary);
+			font-size: 20px;
+		}
+		
+		.whatsapp-contact {
+			background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+			padding: 40px;
+			border-radius: 20px;
+			color: white;
+			text-align: center;
+			margin: 50px 0 30px;
+		}
+		
+		.whatsapp-contact h3 {
+			color: white;
+			font-size: 28px;
+			margin-bottom: 15px;
+		}
+		
+		.whatsapp-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			background: white;
+			color: var(--primary-dark);
+			padding: 15px 40px;
+			border-radius: 50px;
+			text-decoration: none;
+			font-weight: 600;
+			font-size: 18px;
+			margin-top: 20px;
+			transition: all 0.3s ease;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+		}
+		
+		.whatsapp-btn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+			color: var(--primary-dark);
+		}
+		
+		.whatsapp-btn i {
+			font-size: 24px;
+		}
+		
+		.whatsapp-float {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			width: 70px;
+			height: 70px;
+			background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+			color: white;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 35px;
+			box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+			z-index: 999;
+			text-decoration: none;
+			transition: all 0.3s ease;
+			animation: pulse 2s infinite;
+		}
+		
+		@keyframes pulse {
+			0% { transform: scale(1); }
+			50% { transform: scale(1.1); }
+			100% { transform: scale(1); }
+		}
+		
+		.whatsapp-float:hover {
+			color: white;
+			transform: scale(1.1) rotate(10deg);
+		}
+		
+		.data-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin: 20px 0;
+		}
+		
+		.data-table th {
+			background: var(--primary);
+			color: white;
+			padding: 12px;
+			text-align: left;
+		}
+		
+		.data-table td {
+			padding: 12px;
+			border: 1px solid #e9ecef;
+		}
+		
+		.data-table tr:nth-child(even) {
+			background: #f8f9fa;
+		}
+		
+		@media (max-width: 768px) {
+			.page-header-box h1 {
+				font-size: 32px;
+			}
+			.legal-container {
+				padding: 30px 20px;
+			}
+			.table-of-contents ul {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+
+    <!-- Preloader -->
+	<div class="preloader">
+		<div class="loading-container">
+			<div class="loading"></div>
+			<div id="loading-icon"><img src="images/leloader.svg" alt="Chargement..."></div>
+		</div>
+	</div>
+
+    <!-- Header -->
+<header class="main-header">
+    <div class="header-sticky">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></a>
+                
+                <div class="collapse navbar-collapse main-menu">
+                    <div class="nav-menu-wrapper">
+                        <ul class="navbar-nav mr-auto" id="menu">
+                            <li class="nav-item submenu"><a class="nav-link" href="index.html">Accueil</a>
+                                <ul class="sub-menu">
+                                    <li class="nav-item"><a class="nav-link" href="index-2.html">Accueil - Image</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="index-video.html">Accueil - Vidéo</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="index-slider.html">Accueil - Carrousel</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">À Propos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="service.html">Nos Activités</a></li>
+                            <li class="nav-item submenu"><a class="nav-link" href="#">Pages</a>
+                                <ul>                                        
+                                    <li class="nav-item"><a class="nav-link" href="service-single.html">Détails d'une Activité</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="blog-single.html">Détails d'un Article</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="sermons.html">Prédications</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="sermons-single.html">Détails d'une Prédication</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campaign.html">Campagnes</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campaign-single.html">Détails d'une Campagne</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="ministries.html">Ministères</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="ministry-single.html">Détails d'un Ministère</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="pastor.html">Pasteur</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galerie</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="404.html">Erreur 404</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            <li class="nav-item highlighted-menu"><a class="nav-link" href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20faire%20un%20don%20au%20ministère%20christ%20en%20nous" target="_blank"><i class="fab fa-whatsapp"></i> Faire un Don</a></li>                               
+                        </ul>
+                    </div>
+                    
+                    <div class="header-btn d-inline-flex align-items-center">
+                        <a href="https://wa.me/22384876466" target="_blank" class="btn-default btn-whatsapp mx-3"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère%20christ%20en%20nous" target="_blank" class="btn-default"><i class="fab fa-whatsapp"></i> Soutenir</a>
+                    </div>
+                </div>
+                
+                <div class="navbar-toggle"></div>
+            </div>
+        </nav>
+        <div class="responsive-menu"></div>
+    </div>
+</header>
+
+    <!-- Page Header -->
+	<div class="page-header">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="page-header-box">
+						<h1 class="text-anime-style-2" data-cursor="-opaque">Politique de Confidentialité</h1>
+						<p>Comment nous protégeons vos données personnelles conformément au RGPD</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <!-- Contenu légal -->
+    <div class="legal-content">
+        <div class="container">
+            <div class="legal-container wow fadeInUp">
+                
+                <div class="last-updated">
+                    <i class="far fa-calendar-alt"></i> Dernière mise à jour : 15 mars 2025
+                </div>
+
+                <div class="rgpd-badge">
+                    <i class="fas fa-shield-alt"></i> Conforme au Règlement Général sur la Protection des Données (RGPD)
+                </div>
+
+                <!-- Table des matières -->
+                <div class="table-of-contents">
+                    <h3><i class="fas fa-list-ul"></i> Table des matières</h3>
+                    <ul>
+                        <li><a href="#introduction"><i class="fas fa-info-circle"></i> Introduction</a></li>
+                        <li><a href="#collecte"><i class="fas fa-database"></i> Données collectées</a></li>
+                        <li><a href="#utilisation"><i class="fas fa-cogs"></i> Utilisation des données</a></li>
+                        <li><a href="#cookies"><i class="fas fa-cookie-bite"></i> Cookies</a></li>
+                        <li><a href="#stockage"><i class="fas fa-server"></i> Stockage et sécurité</a></li>
+                        <li><a href="#droits"><i class="fas fa-user-check"></i> Vos droits</a></li>
+                        <li><a href="#partage"><i class="fas fa-share-alt"></i> Partage des données</a></li>
+                        <li><a href="#rgpd"><i class="fas fa-balance-scale"></i> Conformité RGPD</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Nous contacter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Section 1 : Introduction -->
+                <section id="introduction" class="legal-section">
+                    <h2><i class="fas fa-info-circle"></i> 1. Introduction</h2>
+                    
+                    <p>Chez <strong>christ en nous</strong>, nous accordons une importance capitale à la protection de votre vie privée et de vos données personnelles. La présente politique de confidentialité a pour objectif de vous informer de manière claire et transparente sur la manière dont nous collectons, utilisons, partageons et protégeons vos informations lorsque vous utilisez notre site web, nos services ou interagissez avec nous via WhatsApp ou d'autres canaux de communication.</p>
+                    
+                    <p>Nous nous engageons à traiter vos données dans le respect des lois applicables, notamment le Règlement Général sur la Protection des Données (RGPD) et la loi Informatique et Libertés.</p>
+                    
+                    <div class="highlight-box">
+                        <i class="fas fa-heart"></i> <strong>Notre engagement :</strong> Vos données ne seront jamais vendues à des tiers. Elles sont uniquement utilisées pour améliorer votre expérience et communiquer avec vous dans le cadre de notre mission.
+                    </div>
+                </section>
+
+                <!-- Section 2 : Données collectées -->
+                <section id="collecte" class="legal-section">
+                    <h2><i class="fas fa-database"></i> 2. Données personnelles collectées</h2>
+                    
+                    <p>Nous collectons différents types de données personnelles pour vous fournir nos services et améliorer votre expérience :</p>
+                    
+                    <h3>2.1 Données que vous nous fournissez directement</h3>
+                    <ul>
+                        <li><strong>Informations d'identification :</strong> Prénom, nom, adresse email, numéro de téléphone.</li>
+                        <li><strong>Informations de don :</strong> Montant des dons, historique des contributions.</li>
+                        <li><strong>Communications :</strong> Messages que vous nous envoyez via WhatsApp, formulaires de contact, ou email.</li>
+                        <li><strong>Demandes de prière :</strong> Informations partagées dans le cadre de demandes de prière.</li>
+                    </ul>
+                    
+                    <h3>2.2 Données collectées automatiquement</h3>
+                    <ul>
+                        <li><strong>Données de navigation :</strong> Pages visitées, temps passé, liens cliqués.</li>
+                        <li><strong>Données techniques :</strong> Adresse IP, type de navigateur, système d'exploitation, fournisseur d'accès.</li>
+                        <li><strong>Cookies :</strong> Informations stockées via des cookies (voir section dédiée).</li>
+                    </ul>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type de donnée</th>
+                                <th>Finalité</th>
+                                <th>Base légale</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nom, prénom, email</td>
+                                <td>Communication, envoi d'informations</td>
+                                <td>Consentement</td>
+                            </tr>
+                            <tr>
+                                <td>Données de don</td>
+                                <td>Gestion des contributions, reçus fiscaux</td>
+                                <td>Exécution contractuelle</td>
+                            </tr>
+                            <tr>
+                                <td>Données de navigation</td>
+                                <td>Amélioration du site, statistiques</td>
+                                <td>Intérêt légitime</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Section 3 : Utilisation des données -->
+                <section id="utilisation" class="legal-section">
+                    <h2><i class="fas fa-cogs"></i> 3. Utilisation de vos données</h2>
+                    
+                    <p>Nous utilisons vos données personnelles pour les finalités suivantes :</p>
+                    
+                    <ul>
+                        <li><strong>Communication :</strong> Répondre à vos questions, demandes de prière, et messages via WhatsApp.</li>
+                        <li><strong>Gestion des dons :</strong> Traiter vos contributions, envoyer des reçus et des remerciements.</li>
+                        <li><strong>Envoi d'informations :</strong> Vous tenir informé des actualités, événements, et nouvelles prédications (avec votre consentement).</li>
+                        <li><strong>Amélioration du site :</strong> Analyser la navigation pour optimiser l'expérience utilisateur.</li>
+                        <li><strong>Sécurité :</strong> Protéger notre site contre les fraudes et les abus.</li>
+                    </ul>
+                    
+                    <p>Nous ne traitons vos données que lorsque cela est nécessaire et avec votre consentement explicite lorsque requis.</p>
+                </section>
+
+                <!-- Section 4 : Cookies -->
+                <section id="cookies" class="legal-section">
+                    <h2><i class="fas fa-cookie-bite"></i> 4. Cookies et technologies similaires</h2>
+                    
+                    <p>Notre site utilise des cookies pour améliorer votre expérience de navigation. Les cookies sont de petits fichiers texte stockés sur votre appareil.</p>
+                    
+                    <h3>4.1 Types de cookies utilisés</h3>
+                    <ul>
+                        <li><strong>Cookies essentiels :</strong> Nécessaires au fonctionnement du site (session, sécurité).</li>
+                        <li><strong>Cookies de performance :</strong> Nous aident à comprendre comment les visiteurs interagissent avec le site.</li>
+                        <li><strong>Cookies fonctionnels :</strong> Mémorisent vos préférences.</li>
+                    </ul>
+                    
+                    <h3>4.2 Gestion des cookies</h3>
+                    <p>Vous pouvez configurer votre navigateur pour refuser tous les cookies ou pour être alerté lorsqu'un cookie est envoyé. Cependant, certaines parties du site pourraient ne pas fonctionner correctement sans cookies.</p>
+                    
+                    <div class="highlight-box">
+                        <i class="fas fa-info-circle"></i> <strong>À savoir :</strong> Nous n'utilisons pas de cookies publicitaires tiers. Les cookies que nous utilisons sont uniquement destinés à améliorer votre expérience.
+                    </div>
+                </section>
+
+                <!-- Section 5 : Stockage et sécurité -->
+                <section id="stockage" class="legal-section">
+                    <h2><i class="fas fa-server"></i> 5. Stockage et sécurité des données</h2>
+                    
+                    <p>Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos données personnelles contre tout accès non autorisé, toute modification, divulgation ou destruction.</p>
+                    
+                    <ul>
+                        <li><strong>Hébergement :</strong> Nos serveurs sont situés dans l'Union Européenne.</li>
+                        <li><strong>Cryptage :</strong> Les données sensibles sont cryptées.</li>
+                        <li><strong>Accès restreint :</strong> Seules les personnes autorisées ont accès à vos données.</li>
+                        <li><strong>Durée de conservation :</strong> Nous conservons vos données uniquement le temps nécessaire aux finalités pour lesquelles elles ont été collectées.</li>
+                    </ul>
+                    
+                    <p><strong>Durées de conservation :</strong></p>
+                    <ul>
+                        <li>Données de contact : 3 ans après dernier contact</li>
+                        <li>Données de don : 10 ans (obligations fiscales)</li>
+                        <li>Données de navigation : 13 mois maximum</li>
+                    </ul>
+                </section>
+
+                <!-- Section 6 : Vos droits -->
+                <section id="droits" class="legal-section">
+                    <h2><i class="fas fa-user-check"></i> 6. Vos droits sur vos données</h2>
+                    
+                    <p>Conformément au RGPD, vous disposez des droits suivants concernant vos données personnelles :</p>
+                    
+                    <ul>
+                        <li><strong>Droit d'accès :</strong> Obtenir confirmation que vos données sont traitées et y accéder.</li>
+                        <li><strong>Droit de rectification :</strong> Demander la correction de données inexactes.</li>
+                        <li><strong>Droit à l'effacement :</strong> Demander la suppression de vos données (droit à l'oubli).</li>
+                        <li><strong>Droit à la limitation :</strong> Demander la suspension du traitement.</li>
+                        <li><strong>Droit à la portabilité :</strong> Recevoir vos données dans un format structuré.</li>
+                        <li><strong>Droit d'opposition :</strong> Vous opposer au traitement de vos données.</li>
+                        <li><strong>Retrait du consentement :</strong> Retirer votre consentement à tout moment.</li>
+                    </ul>
+                    
+                    <p>Pour exercer vos droits, contactez-nous via WhatsApp ou par email. Nous répondrons à votre demande dans un délai d'un mois.</p>
+                    
+                    <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20exercer%20mes%20droits%20RGPD%20sur%20mes%20données%20personnelles" target="_blank" class="btn-default" style="display: inline-block; margin-top: 15px;">
+                        <i class="fab fa-whatsapp"></i> Exercer mes droits
+                    </a>
+                </section>
+
+                <!-- Section 7 : Partage des données -->
+                <section id="partage" class="legal-section">
+                    <h2><i class="fas fa-share-alt"></i> 7. Partage des données avec des tiers</h2>
+                    
+                    <p>Nous ne vendons jamais vos données personnelles à des tiers. Nous pouvons partager vos données uniquement dans les cas suivants :</p>
+                    
+                    <ul>
+                        <li><strong>Prestataires de services :</strong> Avec des sous-traitants qui nous aident à gérer notre site (hébergement, email). Ces prestataires sont contractuellement tenus de protéger vos données.</li>
+                        <li><strong>Obligations légales :</strong> Si la loi nous y oblige (par exemple, pour les reçus fiscaux).</li>
+                        <li><strong>Avec votre consentement :</strong> Dans d'autres cas, avec votre autorisation explicite.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 8 : Conformité RGPD -->
+                <section id="rgpd" class="legal-section">
+                    <h2><i class="fas fa-balance-scale"></i> 8. Conformité RGPD</h2>
+                    
+                    <p>Nous respectons pleinement le Règlement Général sur la Protection des Données (RGPD) :</p>
+                    
+                    <ul>
+                        <li><strong>Responsable de traitement :</strong> christ en nous, représenté par le Pasteur.</li>
+                        <li><strong>Base légale :</strong> Nous traitons vos données sur la base de votre consentement, de nos obligations contractuelles ou de notre intérêt légitime.</li>
+                        <li><strong>Transferts hors UE :</strong> Nous ne transférons pas vos données hors de l'Union Européenne.</li>
+                        <li><strong>DPO :</strong> Nous avons désigné un Délégué à la Protection des Données que vous pouvez contacter via WhatsApp.</li>
+                    </ul>
+                    
+                    <p>Vous avez le droit d'introduire une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés) si vous estimez que vos droits ne sont pas respectés.</p>
+                </section>
+
+                <!-- Section 9 : Contact -->
+                <section id="contact" class="legal-section">
+                    <h2><i class="fas fa-envelope"></i> 9. Comment nous contacter</h2>
+                    
+                    <p>Pour toute question concernant cette politique de confidentialité ou pour exercer vos droits, vous pouvez nous contacter :</p>
+                    
+                    <ul>
+                        <li><i class="fab fa-whatsapp" style="color: var(--primary); margin-right: 10px;"></i> <strong>WhatsApp :</strong> <a href="https://wa.me/22384876466" style="color: var(--primary-dark);">+228 96 17 07 81</a></li>
+                        <li><i class="far fa-envelope" style="color: var(--primary); margin-right: 10px;"></i> <strong>Email :</strong> <a href="mailto:contact.spiritualiteprofonde@gmail.com" style="color: var(--primary-dark);">contact.spiritualiteprofonde@gmail.com</a></li>
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> <strong>Adresse :</strong> Lomé, Togo</li>
+                    </ul>
+                    
+                    <p>Notre Délégué à la Protection des Données (DPO) est joignable via les mêmes coordonnées.</p>
+                </section>
+
+                <!-- Section WhatsApp Contact -->
+                <div class="whatsapp-contact">
+                    <h3><i class="fab fa-whatsapp"></i> Des questions sur vos données ?</h3>
+                    <p>Notre équipe est disponible sur WhatsApp pour répondre à toutes vos interrogations concernant la protection de vos données personnelles.</p>
+                    <a href="https://wa.me/22384876466?text=Bonjour,%20j'ai%20une%20question%20concernant%20la%20politique%20de%20confidentialité%20et%20la%20protection%20de%20mes%20données" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Poser une question
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton WhatsApp flottant -->
+	<a href="https://wa.me/22384876466" target="_blank" class="whatsapp-float" title="Contactez-nous sur WhatsApp">
+		<i class="fab fa-whatsapp"></i>
+	</a>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="about-footer">
+                        <div class="footer-logo"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></div>
+                        <div class="about-footer-content"><p>christ en nous est une mission dédiée à l'éveil des consciences et au retour aux valeurs bibliques pour un impact éternel.</p></div>
+                        <div class="footer-social-links">
+                            <ul>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <div class="footer-links">
+                        <h3>Liens Rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="about.html">Notre Mission</a></li>
+                            <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère" target="_blank">Soutenir</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="footer-links">
+                        <h3>Nos Activités</h3>
+                        <ul>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Groupes%20de%20Soutien', '_blank'); return false;">Groupes de Soutien</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Événements%20Spéciaux', '_blank'); return false;">Événements Spéciaux</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Cultes%20en%20Ligne', '_blank'); return false;">Cultes en Ligne</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20le%20Suivi%20Pastoral', '_blank'); return false;">Suivi Pastoral</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20l\'Adoration%20Dominicale', '_blank'); return false;">Adoration Dominicale</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="footer-contact">
+                        <h3>Contactez-nous</h3>
+                        <div class="footer-contact-details">
+                            <div class="footer-info-box">
+                                <div class="icon-box"><i class="fab fa-whatsapp" style="font-size: 20px; color: #25D366;"></i></div>
+                                <div class="footer-info-box-content"><p><a href="https://wa.me/22384876466" target="_blank">+228 96 17 07 81</a></p></div>
+                            </div>
+                            <div class="footer-info-box">
+                                <div class="icon-box"><img src="images/icon-mail.svg" alt=""></div>
+                                <div class="footer-info-box-content"><p><a href="mailto:contact.spiritualiteprofonde@gmail.com">contact.spiritualiteprofonde@gmail.com</a></p></div>
+                            </div>
+                            <div class="footer-info-box">
+                                <div class="icon-box"><img src="images/icon-location.svg" alt=""></div>
+                                <div class="footer-info-box-content"><p>Lomé, Togo</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-copyright-text">
+                            <p>Copyright © 2025 christ en nous. Tous Droits Réservés.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-privacy-policy">
+                            <ul>
+                                <li><a href="terms.html">Termes & Conditions</a></li>
+                                <li><a href="politiquedeconfidentialite.html">Politique de Confidentialité</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/validator.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.counterup.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/SmoothScroll.js"></script>
+    <script src="js/parallaxie.js"></script>
+    <script src="js/gsap.min.js"></script>
+    <script src="js/SplitText.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/jquery.mb.YTPlayer.min.js"></script>
+    <script src="js/plyr.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/function.js"></script>
+    
+    <script>
+        new WOW().init();
+        
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

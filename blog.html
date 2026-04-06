@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	<!-- SEO OPTIMISÉ -->
+	<title>Prédications & Enseignements Chrétiens | christ en nous</title>
+	<meta name="description" content="Explorez nos prédications, études bibliques et enseignements pour approfondir votre foi. Articles détaillés avec versets bibliques et applications pratiques.">
+	<meta name="keywords" content="prédications chrétiennes, études bibliques, enseignements bibliques, foi chrétienne, pardon selon la Bible, vie de prière, adoration, témoignages chrétiens, servir Dieu">
+	<meta name="author" content="christ en nous">
+	<meta name="robots" content="index, follow">
+	<meta name="revisit-after" content="7 days">
+	
+	<!-- Open Graph pour les réseaux sociaux -->
+	<meta property="og:title" content="Prédications & Enseignements - christ en nous">
+	<meta property="og:description" content="Découvrez nos ressources spirituelles pour grandir dans votre foi et votre connaissance des Écritures.">
+	<meta property="og:image" content="images/og-blog.jpg">
+	<meta property="og:url" content="https://christennous.org/blog">
+	<meta property="og:type" content="website">
+	
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Prédications & Enseignements - christ en nous">
+	<meta name="twitter:description" content="Ressources spirituelles pour nourrir votre foi">
+	<meta name="twitter:image" content="images/twitter-blog.jpg">
+	
+	<!-- Favicon et Fonts -->
+	<link rel="shortcut icon" type="image/x-icon" href="images/favico.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	
+	<!-- CSS -->
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/slicknav.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link href="css/all.css" rel="stylesheet">
+	<link href="css/animate.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/mousecursor.css">
+	<link rel="stylesheet" href="css/plyr.css">
+	<link href="css/custom.css" rel="stylesheet">
+	
+	<!-- Styles personnalisés pour le blog et les modales -->
+	<style>
+		/* ===== VARIABLES ===== */
+		:root {
+			--primary: #25D366;
+			--primary-dark: #128C7E;
+			--secondary: #075E54;
+			--dark: #2C3E50;
+			--light: #ECF0F1;
+			--gray: #7F8C8D;
+			--shadow: 0 10px 30px rgba(0,0,0,0.1);
+			--shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+			--transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+		}
+
+		/* ===== ANIMATIONS ===== */
+		@keyframes fadeInUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes pulse {
+			0% { transform: scale(1); }
+			50% { transform: scale(1.05); }
+			100% { transform: scale(1); }
+		}
+
+		/* ===== STYLES DES CARTES D'ARTICLES ===== */
+		.blog-item {
+			background: #fff;
+			border-radius: 15px;
+			overflow: hidden;
+			box-shadow: var(--shadow);
+			transition: var(--transition);
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			position: relative;
+			cursor: pointer;
+		}
+
+		.blog-item:hover {
+			transform: translateY(-10px);
+			box-shadow: var(--shadow-hover);
+		}
+
+		.blog-item::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 5px;
+			height: 0;
+			background: linear-gradient(180deg, var(--primary), var(--secondary));
+			transition: height 0.3s ease;
+		}
+
+		.blog-item:hover::after {
+			height: 100%;
+		}
+
+		.post-featured-image {
+			position: relative;
+			overflow: hidden;
+			height: 250px;
+		}
+
+		.post-featured-image img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform 0.6s ease;
+		}
+
+		.blog-item:hover .post-featured-image img {
+			transform: scale(1.1);
+		}
+
+		.post-category {
+			position: absolute;
+			top: 20px;
+			left: 20px;
+			background: var(--primary);
+			color: white;
+			padding: 8px 20px;
+			border-radius: 50px;
+			font-size: 13px;
+			font-weight: 600;
+			z-index: 10;
+			box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+		}
+
+		.post-date {
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			background: rgba(255,255,255,0.95);
+			color: var(--dark);
+			padding: 8px 15px;
+			border-radius: 50px;
+			font-size: 12px;
+			font-weight: 600;
+			z-index: 10;
+			box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+		}
+
+		.post-date i {
+			color: var(--primary);
+			margin-right: 5px;
+		}
+
+		.post-item-body {
+			padding: 25px 25px 15px;
+			flex-grow: 1;
+		}
+
+		.post-item-body h2 {
+			font-size: 22px;
+			font-weight: 700;
+			margin-bottom: 15px;
+			line-height: 1.4;
+			color: var(--dark);
+		}
+
+		.post-item-body h2 a {
+			color: inherit;
+			text-decoration: none;
+			transition: color 0.3s ease;
+		}
+
+		.post-item-body h2 a:hover {
+			color: var(--primary);
+		}
+
+		.post-excerpt {
+			color: var(--gray);
+			font-size: 14px;
+			line-height: 1.7;
+			margin-bottom: 20px;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		.post-meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 15px;
+			margin-bottom: 20px;
+			padding-top: 15px;
+			border-top: 1px solid #eee;
+		}
+
+		.post-meta span {
+			font-size: 13px;
+			color: var(--gray);
+			display: flex;
+			align-items: center;
+		}
+
+		.post-meta i {
+			margin-right: 5px;
+			color: var(--primary);
+		}
+
+		.post-item-footer {
+			padding: 0 25px 25px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.read-more-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			background: var(--primary);
+			color: white;
+			padding: 12px 25px;
+			border-radius: 50px;
+			font-weight: 600;
+			font-size: 14px;
+			text-decoration: none;
+			transition: var(--transition);
+			border: none;
+			cursor: pointer;
+			box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+		}
+
+		.read-more-btn:hover {
+			background: var(--primary-dark);
+			transform: translateY(-2px);
+			box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+			color: white;
+		}
+
+		.read-more-btn i {
+			transition: transform 0.3s ease;
+		}
+
+		.read-more-btn:hover i {
+			transform: translateX(5px);
+		}
+
+		.whatsapp-share-btn {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 45px;
+			height: 45px;
+			background: #f0f0f0;
+			color: var(--primary);
+			border-radius: 50%;
+			text-decoration: none;
+			transition: var(--transition);
+			font-size: 20px;
+		}
+
+		.whatsapp-share-btn:hover {
+			background: var(--primary);
+			color: white;
+			transform: rotate(10deg) scale(1.1);
+		}
+
+		/* ===== MODALE DE DESCRIPTION ===== */
+		.modal-overlay {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.8);
+			backdrop-filter: blur(5px);
+			z-index: 9999;
+			opacity: 0;
+			transition: opacity 0.3s ease;
+			overflow-y: auto;
+			padding: 20px;
+		}
+
+		.modal-overlay.active {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			opacity: 1;
+		}
+
+		.modal-container {
+			background: white;
+			border-radius: 30px;
+			width: 100%;
+			max-width: 1000px;
+			max-height: 90vh;
+			overflow-y: auto;
+			position: relative;
+			transform: scale(0.9);
+			transition: transform 0.3s ease;
+			box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+		}
+
+		.modal-overlay.active .modal-container {
+			transform: scale(1);
+		}
+
+		.modal-close {
+			position: sticky;
+			top: 20px;
+			float: right;
+			width: 50px;
+			height: 50px;
+			background: white;
+			border: none;
+			border-radius: 50%;
+			font-size: 30px;
+			cursor: pointer;
+			z-index: 10;
+			box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+			transition: var(--transition);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 20px;
+			color: var(--dark);
+		}
+
+		.modal-close:hover {
+			background: #ff4757;
+			color: white;
+			transform: rotate(90deg);
+		}
+
+		.modal-content {
+			padding: 40px;
+			margin-top: -40px;
+		}
+
+		/* Header de la modale */
+		.modal-header {
+			margin-bottom: 30px;
+			padding-bottom: 20px;
+			border-bottom: 2px solid #f0f0f0;
+		}
+
+		.modal-header h2 {
+			font-size: 36px;
+			font-weight: 700;
+			color: var(--dark);
+			margin-bottom: 20px;
+			line-height: 1.3;
+		}
+
+		.modal-meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 25px;
+			margin-bottom: 20px;
+		}
+
+		.modal-meta-item {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			color: var(--gray);
+			font-size: 15px;
+		}
+
+		.modal-meta-item i {
+			color: var(--primary);
+			font-size: 18px;
+		}
+
+		.modal-meta-item strong {
+			color: var(--dark);
+			margin-right: 5px;
+		}
+
+		/* Image dans la modale */
+		.modal-image {
+			margin-bottom: 30px;
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: var(--shadow);
+		}
+
+		.modal-image img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+
+		/* Description détaillée */
+		.modal-description {
+			margin-bottom: 40px;
+		}
+
+		.modal-description h3 {
+			font-size: 24px;
+			font-weight: 600;
+			color: var(--dark);
+			margin: 30px 0 20px;
+		}
+
+		.modal-description h3:first-of-type {
+			margin-top: 0;
+		}
+
+		.modal-description p {
+			font-size: 16px;
+			line-height: 1.8;
+			color: var(--gray);
+			margin-bottom: 20px;
+		}
+
+		.modal-description .verse-box {
+			background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+			padding: 30px;
+			border-radius: 15px;
+			border-left: 5px solid var(--primary);
+			margin: 30px 0;
+			font-style: italic;
+		}
+
+		.modal-description .verse-box p {
+			font-size: 18px;
+			color: var(--dark);
+			margin-bottom: 10px;
+			font-style: italic;
+		}
+
+		.modal-description .verse-box cite {
+			color: var(--primary);
+			font-weight: 600;
+			font-style: normal;
+		}
+
+		.modal-description .points-list {
+			background: #f8f9fa;
+			padding: 30px;
+			border-radius: 15px;
+			margin: 20px 0;
+		}
+
+		.modal-description .points-list h4 {
+			color: var(--dark);
+			margin-bottom: 20px;
+			font-size: 20px;
+		}
+
+		.modal-description .points-list ul {
+			list-style: none;
+			padding: 0;
+		}
+
+		.modal-description .points-list li {
+			padding: 12px 0;
+			padding-left: 35px;
+			position: relative;
+			color: var(--gray);
+			border-bottom: 1px solid #e9ecef;
+		}
+
+		.modal-description .points-list li:last-child {
+			border-bottom: none;
+		}
+
+		.modal-description .points-list li:before {
+			content: '✓';
+			position: absolute;
+			left: 0;
+			color: var(--primary);
+			font-weight: bold;
+			font-size: 18px;
+		}
+
+		.modal-description .highlight {
+			background: #fff3cd;
+			padding: 20px;
+			border-radius: 10px;
+			border-left: 5px solid #ffc107;
+			margin: 20px 0;
+		}
+
+		/* Section WhatsApp dans la modale */
+		.modal-whatsapp {
+			background: linear-gradient(135deg, #25D366, #128C7E);
+			padding: 40px;
+			border-radius: 20px;
+			text-align: center;
+			color: white;
+			margin-top: 40px;
+		}
+
+		.modal-whatsapp h3 {
+			color: white;
+			font-size: 28px;
+			margin-bottom: 15px;
+		}
+
+		.modal-whatsapp p {
+			color: rgba(255,255,255,0.9);
+			margin-bottom: 25px;
+			font-size: 16px;
+		}
+
+		.modal-whatsapp-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 15px;
+			background: white;
+			color: var(--primary-dark);
+			padding: 18px 40px;
+			border-radius: 60px;
+			text-decoration: none;
+			font-weight: 600;
+			font-size: 18px;
+			transition: var(--transition);
+			box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+		}
+
+		.modal-whatsapp-btn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+			color: var(--primary-dark);
+		}
+
+		.modal-whatsapp-btn i {
+			font-size: 24px;
+		}
+
+		.modal-whatsapp .small {
+			color: rgba(255,255,255,0.7);
+			margin-top: 20px;
+			font-size: 14px;
+		}
+
+		/* Bouton WhatsApp flottant */
+		.whatsapp-float {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			width: 70px;
+			height: 70px;
+			background: linear-gradient(135deg, #25D366, #128C7E);
+			color: white;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 35px;
+			box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+			z-index: 999;
+			text-decoration: none;
+			transition: var(--transition);
+			animation: pulse 2s infinite;
+		}
+
+		.whatsapp-float:hover {
+			transform: scale(1.1) rotate(10deg);
+			color: white;
+		}
+
+		/* Barre de recherche */
+		.blog-search {
+			margin: -30px auto 40px;
+			max-width: 600px;
+			position: relative;
+			z-index: 10;
+		}
+
+		.search-form {
+			position: relative;
+		}
+
+		.search-form input {
+			width: 100%;
+			padding: 18px 25px;
+			border: 2px solid #e9ecef;
+			border-radius: 60px;
+			font-size: 16px;
+			transition: var(--transition);
+			box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+		}
+
+		.search-form input:focus {
+			outline: none;
+			border-color: var(--primary);
+			box-shadow: 0 10px 40px rgba(37, 211, 102, 0.15);
+		}
+
+		.search-form button {
+			position: absolute;
+			right: 8px;
+			top: 8px;
+			width: 50px;
+			height: 50px;
+			background: var(--primary);
+			color: white;
+			border: none;
+			border-radius: 50%;
+			cursor: pointer;
+			transition: var(--transition);
+		}
+
+		.search-form button:hover {
+			background: var(--primary-dark);
+			transform: rotate(90deg);
+		}
+
+		/* Catégories */
+		.blog-categories {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 12px;
+			margin: 40px 0;
+		}
+
+		.category-btn {
+			padding: 12px 25px;
+			background: white;
+			border: 2px solid #e9ecef;
+			border-radius: 60px;
+			color: var(--dark);
+			text-decoration: none;
+			font-weight: 500;
+			transition: var(--transition);
+		}
+
+		.category-btn:hover,
+		.category-btn.active {
+			background: var(--primary);
+			border-color: var(--primary);
+			color: white;
+			transform: translateY(-3px);
+			box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+		}
+
+		/* Pagination */
+		.pagination {
+			margin-top: 50px;
+		}
+
+		.pagination li a {
+			width: 45px;
+			height: 45px;
+			border-radius: 50% !important;
+			margin: 0 5px;
+			border: 2px solid #e9ecef;
+			color: var(--dark);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: var(--transition);
+		}
+
+		.pagination li.active a,
+		.pagination li a:hover {
+			background: var(--primary);
+			border-color: var(--primary);
+			color: white;
+		}
+
+		/* Responsive */
+		@media (max-width: 768px) {
+			.modal-content {
+				padding: 20px;
+			}
+			
+			.modal-header h2 {
+				font-size: 24px;
+			}
+			
+			.modal-meta {
+				gap: 15px;
+			}
+			
+			.modal-whatsapp {
+				padding: 30px 20px;
+			}
+			
+			.modal-whatsapp h3 {
+				font-size: 22px;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Preloader -->
+	<div class="preloader">
+		<div class="loading-container">
+			<div class="loading"></div>
+			<div id="loading-icon"><img src="images/leloader.svg" alt="Chargement..."></div>
+		</div>
+	</div>
+
+	<!-- Header -->
+	<header class="main-header">
+		<div class="header-sticky">
+			<nav class="navbar navbar-expand-lg">
+				<div class="container">
+					<a class="navbar-brand" href="index.html"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></a>
+					
+					<div class="collapse navbar-collapse main-menu">
+						<div class="nav-menu-wrapper">
+							<ul class="navbar-nav mr-auto" id="menu">
+								<li class="nav-item submenu"><a class="nav-link" href="index.html">Accueil</a>
+									<ul class="sub-menu">
+										<li class="nav-item"><a class="nav-link" href="index-2.html">Accueil - Image</a></li>
+										<li class="nav-item"><a class="nav-link" href="index-video.html">Accueil - Vidéo</a></li>
+										<li class="nav-item"><a class="nav-link" href="index-slider.html">Accueil - Carrousel</a></li>
+									</ul>
+								</li>
+								<li class="nav-item"><a class="nav-link" href="about.html">À Propos</a></li>
+								<li class="nav-item"><a class="nav-link" href="service.html">Nos Activités</a></li>
+								<li class="nav-item submenu"><a class="nav-link" href="#">Pages</a>
+									<ul>
+										<li class="nav-item"><a class="nav-link" href="service-single.html">Détails d'une Activité</a></li>
+										<li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+										<li class="nav-item"><a class="nav-link" href="blog-single.html">Détails d'un Article</a></li>
+										<li class="nav-item"><a class="nav-link" href="sermons.html">Prédications</a></li>
+										<li class="nav-item"><a class="nav-link" href="sermons-single.html">Détails d'une Prédication</a></li>
+										<li class="nav-item"><a class="nav-link" href="campaign.html">Campagnes</a></li>
+										<li class="nav-item"><a class="nav-link" href="campaign-single.html">Détails d'une Campagne</a></li>
+										<li class="nav-item"><a class="nav-link" href="ministries.html">Ministères</a></li>
+										<li class="nav-item"><a class="nav-link" href="ministry-single.html">Détails d'un Ministère</a></li>
+										<li class="nav-item"><a class="nav-link" href="pastor.html">Pasteur</a></li>
+										<li class="nav-item"><a class="nav-link" href="gallery.html">Galerie</a></li>
+										<li class="nav-item"><a class="nav-link" href="404.html">Erreur 404</a></li>
+									</ul>
+								</li>
+								<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+								<li class="nav-item highlighted-menu"><a class="nav-link" href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20faire%20un%20don%20au%20ministère" target="_blank"><i class="fab fa-whatsapp"></i> Faire un Don</a></li>
+							</ul>
+						</div>
+						
+						<div class="header-btn d-inline-flex align-items-center">
+							<a href="https://wa.me/22384876466" target="_blank" class="btn-default btn-whatsapp mx-3"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère" target="_blank" class="btn-default"><i class="fab fa-whatsapp"></i> Soutenir</a>
+						</div>
+					</div>
+					
+					<div class="navbar-toggle"></div>
+				</div>
+			</nav>
+			<div class="responsive-menu"></div>
+		</div>
+	</header>
+
+	<!-- Page Header -->
+	<div class="page-header">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-12">
+					<div class="page-header-box">
+						<h1 class="text-anime-style-2" data-cursor="-opaque">Prédications & Enseignements</h1>
+						<p class="mt-3 text-white-50">Approfondissez votre foi avec nos ressources bibliques</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Barre de recherche -->
+	<div class="container">
+		<div class="blog-search wow fadeInUp">
+			<form class="search-form" onsubmit="event.preventDefault(); searchBlog();">
+				<input type="text" id="searchInput" placeholder="Rechercher une prédication, un enseignement..." class="form-control">
+				<button type="submit"><i class="fas fa-search"></i></button>
+			</form>
+		</div>
+		
+		<div class="blog-categories wow fadeInUp" data-wow-delay="0.1s">
+			<a href="#" class="category-btn active" onclick="filterCategory('all', this); return false;">Tous</a>
+			<a href="#" class="category-btn" onclick="filterCategory('predication', this); return false;">Prédications</a>
+			<a href="#" class="category-btn" onclick="filterCategory('enseignement', this); return false;">Enseignements</a>
+			<a href="#" class="category-btn" onclick="filterCategory('temoignage', this); return false;">Témoignages</a>
+			<a href="#" class="category-btn" onclick="filterCategory('etude', this); return false;">Études Bibliques</a>
+		</div>
+	</div>
+
+	<!-- Grille des articles -->
+	<div class="page-blog">
+		<div class="container">
+			<div class="row" id="blogGrid">
+				
+				<!-- Article 1 : Le Pardon -->
+				<div class="col-lg-4 col-md-6 blog-item-container" data-category="predication" data-id="1">
+					<div class="blog-item wow fadeInUp" onclick="openArticleModal(1)">
+						<div class="post-featured-image">
+							<img src="images/post-1.jpg" alt="La puissance du pardon - Prédication chrétienne" loading="lazy">
+							<div class="post-category"><i class="fas fa-microphone-alt"></i> Prédication</div>
+							<div class="post-date"><i class="far fa-calendar-alt"></i> 15 Mar 2025</div>
+						</div>
+						<div class="post-item-body">
+							<h2><a href="#" onclick="event.preventDefault();">La Puissance du Pardon : Comment Libérer son Cœur ?</a></h2>
+							<div class="post-excerpt">
+								Découvrez comment le pardon selon la Bible peut transformer votre vie et vos relations. Une prédication puissante sur la guérison intérieure basée sur Matthieu 6:14-15.
+							</div>
+							<div class="post-meta">
+								<span><i class="fas fa-user"></i> Pasteur Marc</span>
+								<span><i class="fas fa-clock"></i> 45 min</span>
+								<span><i class="fas fa-eye"></i> 2.5k vues</span>
+							</div>
+						</div>
+						<div class="post-item-footer">
+							<button class="read-more-btn" onclick="event.stopPropagation(); openArticleModal(1)">
+								<span>Lire la suite</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20sur%20le%20pardon" target="_blank" class="whatsapp-share-btn" onclick="event.stopPropagation();">
+								<i class="fab fa-whatsapp"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Article 2 : La Prière -->
+				<div class="col-lg-4 col-md-6 blog-item-container" data-category="enseignement" data-id="2">
+					<div class="blog-item wow fadeInUp" data-wow-delay="0.1s" onclick="openArticleModal(2)">
+						<div class="post-featured-image">
+							<img src="images/post-2.jpg" alt="Développer une vie de prière efficace" loading="lazy">
+							<div class="post-category"><i class="fas fa-book-open"></i> Enseignement</div>
+							<div class="post-date"><i class="far fa-calendar-alt"></i> 10 Mar 2025</div>
+						</div>
+						<div class="post-item-body">
+							<h2><a href="#" onclick="event.preventDefault();">Développer une Vie de Prière Efficace et Constante</a></h2>
+							<div class="post-excerpt">
+								Apprenez à construire une relation profonde avec Dieu à travers la prière. Un guide pratique basé sur 1 Thessaloniciens 5:17 et l'exemple de Jésus.
+							</div>
+							<div class="post-meta">
+								<span><i class="fas fa-user"></i> Frère David</span>
+								<span><i class="fas fa-clock"></i> 30 min</span>
+								<span><i class="fas fa-eye"></i> 1.8k vues</span>
+							</div>
+						</div>
+						<div class="post-item-footer">
+							<button class="read-more-btn" onclick="event.stopPropagation(); openArticleModal(2)">
+								<span>Lire la suite</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20l'enseignement%20sur%20la%20prière" target="_blank" class="whatsapp-share-btn" onclick="event.stopPropagation();">
+								<i class="fab fa-whatsapp"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Article 3 : L'Espérance -->
+				<div class="col-lg-4 col-md-6 blog-item-container" data-category="predication" data-id="3">
+					<div class="blog-item wow fadeInUp" data-wow-delay="0.2s" onclick="openArticleModal(3)">
+						<div class="post-featured-image">
+							<img src="images/post-3.jpg" alt="L'espérance en Christ au milieu des tempêtes" loading="lazy">
+							<div class="post-category"><i class="fas fa-microphone-alt"></i> Prédication</div>
+							<div class="post-date"><i class="far fa-calendar-alt"></i> 5 Mar 2025</div>
+						</div>
+						<div class="post-item-body">
+							<h2><a href="#" onclick="event.preventDefault();">L'Espérance en Christ au Milieu des Tempêtes de la Vie</a></h2>
+							<div class="post-excerpt">
+								Une prédication encourageante basée sur Romains 15:13 pour ceux qui traversent des moments difficiles. Découvrez comment garder l'espérance vivante.
+							</div>
+							<div class="post-meta">
+								<span><i class="fas fa-user"></i> Pasteur Marc</span>
+								<span><i class="fas fa-clock"></i> 50 min</span>
+								<span><i class="fas fa-eye"></i> 3.2k vues</span>
+							</div>
+						</div>
+						<div class="post-item-footer">
+							<button class="read-more-btn" onclick="event.stopPropagation(); openArticleModal(3)">
+								<span>Lire la suite</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20sur%20l'espérance" target="_blank" class="whatsapp-share-btn" onclick="event.stopPropagation();">
+								<i class="fab fa-whatsapp"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Article 4 : L'Adoration -->
+				<div class="col-lg-4 col-md-6 blog-item-container" data-category="enseignement" data-id="4">
+					<div class="blog-item wow fadeInUp" data-wow-delay="0.3s" onclick="openArticleModal(4)">
+						<div class="post-featured-image">
+							<img src="images/post-4.jpg" alt="Le rôle de l'adoration dans notre vie spirituelle" loading="lazy">
+							<div class="post-category"><i class="fas fa-book-open"></i> Enseignement</div>
+							<div class="post-date"><i class="far fa-calendar-alt"></i> 28 Fév 2025</div>
+						</div>
+						<div class="post-item-body">
+							<h2><a href="#" onclick="event.preventDefault();">Le Rôle de l'Adoration dans notre Vie Spirituelle</a></h2>
+							<div class="post-excerpt">
+								Comprenez la véritable signification de l'adoration selon Jean 4:24. Comment passer d'une adoration superficielle à une adoration profonde.
+							</div>
+							<div class="post-meta">
+								<span><i class="fas fa-user"></i> Sœur Esther</span>
+								<span><i class="fas fa-clock"></i> 35 min</span>
+								<span><i class="fas fa-eye"></i> 1.5k vues</span>
+							</div>
+						</div>
+						<div class="post-item-footer">
+							<button class="read-more-btn" onclick="event.stopPropagation(); openArticleModal(4)">
+								<span>Lire la suite</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20l'enseignement%20sur%20l'adoration" target="_blank" class="whatsapp-share-btn" onclick="event.stopPropagation();">
+								<i class="fab fa-whatsapp"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Article 5 : Service -->
+				<div class="col-lg-4 col-md-6 blog-item-container" data-category="enseignement" data-id="5">
+					<div class="blog-item wow fadeInUp" data-wow-delay="0.4s" onclick="openArticleModal(5)">
+						<div class="post-featured-image">
+							<img src="images/post-5.jpg" alt="Servir Dieu avec ses dons et talents" loading="lazy">
+							<div class="post-category"><i class="fas fa-book-open"></i> Enseignement</div>
+							<div class="post-date"><i class="far fa-calendar-alt"></i> 20 Fév 2025</div>
+						</div>
+						<div class="post-item-body">
+							<h2><a href="#" onclick="event.preventDefault();">Comment s'Impliquer : Servir Dieu avec ses Dons et Talents</a></h2>
+							<div class="post-excerpt">
+								Découvrez comment identifier vos dons spirituels selon 1 Pierre 4:10 et les utiliser pour le service de Dieu et de l'Église.
+							</div>
+							<div class="post-meta">
+								<span><i class="fas fa-user"></i> Frère David</span>
+								<span><i class="fas fa-clock"></i> 40 min</span>
+								<span><i class="fas fa-eye"></i> 1.2k vues</span>
+							</div>
+						</div>
+						<div class="post-item-footer">
+							<button class="read-more-btn" onclick="event.stopPropagation(); openArticleModal(5)">
+								<span>Lire la suite</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20l'enseignement%20sur%20le%20service" target="_blank" class="whatsapp-share-btn" onclick="event.stopPropagation();">
+								<i class="fab fa-whatsapp"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Article 6 : Témoignages -->
+				<div class="col-lg-4 col-md-6 blog-item-container" data-category="temoignage" data-id="6">
+					<div class="blog-item wow fadeInUp" data-wow-delay="0.5s" onclick="openArticleModal(6)">
+						<div class="post-featured-image">
+							<img src="images/post-6.jpg" alt="Témoignages inspirants de la communauté" loading="lazy">
+							<div class="post-category"><i class="fas fa-heart"></i> Témoignage</div>
+							<div class="post-date"><i class="far fa-calendar-alt"></i> 15 Fév 2025</div>
+						</div>
+						<div class="post-item-body">
+							<h2><a href="#" onclick="event.preventDefault();">Des Témoignages Inspirants de notre Communauté</a></h2>
+							<div class="post-excerpt">
+								Des histoires vraies de transformation, guérisons et miracles. « Ils l'ont vaincu à cause du sang de l'agneau et à cause de la parole de leur témoignage » (Apocalypse 12:11).
+							</div>
+							<div class="post-meta">
+								<span><i class="fas fa-user"></i> Communauté</span>
+								<span><i class="fas fa-clock"></i> 25 min</span>
+								<span><i class="fas fa-eye"></i> 4.1k vues</span>
+							</div>
+						</div>
+						<div class="post-item-footer">
+							<button class="read-more-btn" onclick="event.stopPropagation(); openArticleModal(6)">
+								<span>Lire la suite</span>
+								<i class="fas fa-arrow-right"></i>
+							</button>
+							<a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20les%20témoignages" target="_blank" class="whatsapp-share-btn" onclick="event.stopPropagation();">
+								<i class="fab fa-whatsapp"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Pagination -->
+			<div class="col-lg-12">
+				<div class="page-pagination wow fadeInUp" data-wow-delay="0.5s">
+					<ul class="pagination justify-content-center">
+						<li><a href="#"><i class="fas fa-chevron-left"></i></a></li>
+						<li class="active"><a href="#">1</a></li>
+						<li><a href="#">2</a></li>
+						<li><a href="#">3</a></li>
+						<li><a href="#">4</a></li>
+						<li><a href="#">5</a></li>
+						<li><a href="#"><i class="fas fa-chevron-right"></i></a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- MODALE DE DESCRIPTION DÉTAILLÉE -->
+	<div class="modal-overlay" id="articleModal">
+		<div class="modal-container">
+			<button class="modal-close" onclick="closeModal()">&times;</button>
+			<div class="modal-content" id="modalContent">
+				<!-- Le contenu sera injecté dynamiquement par JavaScript -->
+			</div>
+		</div>
+	</div>
+
+	<!-- Bouton WhatsApp flottant -->
+	<a href="https://wa.me/22384876466" target="_blank" class="whatsapp-float" title="Contactez-nous sur WhatsApp">
+		<i class="fab fa-whatsapp"></i>
+	</a>
+
+	<!-- Footer -->
+	<footer class="main-footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4">
+					<div class="about-footer">
+						<div class="footer-logo"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></div>
+						<div class="about-footer-content"><p>christ en nous est une mission dédiée à l'éveil des consciences et au retour aux valeurs bibliques pour un impact éternel.</p></div>
+						<div class="footer-social-links">
+							<ul>
+								<li><a href="https://wa.me/22384876466" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+								<li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+								<li><a href="#"><i class="fab fa-x-twitter"></i></a></li>
+								<li><a href="#"><i class="fab fa-youtube"></i></a></li>
+								<li><a href="#"><i class="fab fa-instagram"></i></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-3 col-6">
+					<div class="footer-links">
+						<h3>Liens Rapides</h3>
+						<ul>
+							<li><a href="index.html">Accueil</a></li>
+							<li><a href="about.html">Notre Mission</a></li>
+							<li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère" target="_blank">Soutenir</a></li>
+							<li><a href="blog.html">Blog</a></li>
+							<li><a href="contact.html">Contact</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-4 col-6">
+					<div class="footer-links">
+						<h3>Nos Activités</h3>
+						<ul>
+							<li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Groupes%20de%20Soutien', '_blank'); return false;">Groupes de Soutien</a></li>
+							<li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Événements%20Spéciaux', '_blank'); return false;">Événements Spéciaux</a></li>
+							<li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Cultes%20en%20Ligne', '_blank'); return false;">Cultes en Ligne</a></li>
+							<li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20le%20Suivi%20Pastoral', '_blank'); return false;">Suivi Pastoral</a></li>
+							<li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20l\'Adoration%20Dominicale', '_blank'); return false;">Adoration Dominicale</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-5">
+					<div class="footer-contact">
+						<h3>Contactez-nous</h3>
+						<div class="footer-contact-details">
+							<div class="footer-info-box">
+								<div class="icon-box"><i class="fab fa-whatsapp" style="font-size: 20px; color: #25D366;"></i></div>
+								<div class="footer-info-box-content"><p><a href="https://wa.me/22384876466" target="_blank">+228 96 17 07 81</a></p></div>
+							</div>
+							<div class="footer-info-box">
+								<div class="icon-box"><img src="images/icon-mail.svg" alt=""></div>
+								<div class="footer-info-box-content"><p><a href="mailto:contact.spiritualiteprofonde@gmail.com">contact.spiritualiteprofonde@gmail.com</a></p></div>
+							</div>
+							<div class="footer-info-box">
+								<div class="icon-box"><img src="images/icon-location.svg" alt=""></div>
+								<div class="footer-info-box-content"><p>Lomé, Togo</p></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="footer-copyright">
+				<div class="row align-items-center">
+					<div class="col-lg-6 col-md-6">
+						<div class="footer-copyright-text">
+							<p>Copyright © 2025 christ en nous. Tous Droits Réservés.</p>
+						</div>
+					</div>
+					<div class="col-lg-6 col-md-6">
+						<div class="footer-privacy-policy">
+							<ul>
+								<li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20connaître%20les%20termes%20et%20conditions" target="_blank">Termes & Conditions</a></li>
+								<li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20connaître%20la%20politique%20de%20confidentialité" target="_blank">Politique de Confidentialité</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Scripts -->
+	<script src="js/jquery-3.7.1.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/validator.min.js"></script>
+	<script src="js/jquery.slicknav.js"></script>
+	<script src="js/swiper-bundle.min.js"></script>
+	<script src="js/jquery.waypoints.min.js"></script>
+	<script src="js/jquery.counterup.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/SmoothScroll.js"></script>
+	<script src="js/parallaxie.js"></script>
+	<script src="js/gsap.min.js"></script>
+	<script src="js/SplitText.js"></script>
+	<script src="js/ScrollTrigger.min.js"></script>
+	<script src="js/jquery.mb.YTPlayer.min.js"></script>
+	<script src="js/plyr.js"></script>
+	<script src="js/wow.js"></script>
+	<script src="js/function.js"></script>
+
+	<!-- Script personnalisé pour les modales -->
+	<script>
+		// Initialisation de WOW.js
+		new WOW().init();
+
+		// ===== DONNÉES DÉTAILLÉES DES ARTICLES POUR LE RÉFÉRENCEMENT =====
+		const articles = {
+			1: {
+				title: "La Puissance du Pardon : Comment Libérer son Cœur ?",
+				category: "Prédication",
+				author: "Pasteur Marc",
+				date: "15 Mars 2025",
+				duration: "45 minutes",
+				views: "2.5k",
+				image: "images/post-1.jpg",
+				excerpt: "Découvrez comment le pardon selon la Bible peut transformer votre vie et vos relations.",
+				description: `
+					<div class="verse-box">
+						<p>"Car si vous pardonnez aux hommes leurs offenses, votre Père céleste vous pardonnera aussi; mais si vous ne pardonnez pas aux hommes, votre Père ne vous pardonnera pas non plus vos offenses."</p>
+						<cite>— Matthieu 6:14-15</cite>
+					</div>
+					
+					<p>Le pardon est l'un des thèmes les plus profonds et transformateurs de la Bible. Dans cette prédication puissante, le Pasteur Marc explore en profondeur ce que signifie vraiment pardonner selon le cœur de Dieu, et comment cette pratique peut libérer notre cœur des chaînes de l'amertume et de la rancune.</p>
+					
+					<h3>Ce que vous découvrirez dans cette prédication :</h3>
+					
+					<div class="points-list">
+						<h4>Les fondements bibliques du pardon</h4>
+						<ul>
+							<li><strong>Le pardon comme commandement divin :</strong> Pourquoi Dieu insiste-t-il tant sur le pardon dans les Écritures ?</li>
+							<li><strong>L'exemple suprême de Jésus sur la croix :</strong> "Père, pardonne-leur car ils ne savent ce qu'ils font"</li>
+							<li><strong>La parabole du serviteur impitoyable (Matthieu 18:21-35) :</strong> Une leçon inoubliable sur la grâce reçue et la grâce donnée</li>
+							<li><strong>Le lien indissociable entre le pardon reçu et le pardon accordé</strong></li>
+						</ul>
+					</div>
+					
+					<div class="points-list">
+						<h4>Les conséquences du refus de pardonner</h4>
+						<ul>
+							<li><strong>Conséquences spirituelles :</strong> Une communion brisée avec Dieu (1 Jean 4:20)</li>
+							<li><strong>Conséquences émotionnelles :</strong> L'amertume, la colère et la dépression</li>
+							<li><strong>Conséquences physiques :</strong> L'impact du stress chronique sur la santé</li>
+							<li><strong>Conséquences relationnelles :</strong> La transmission générationnelle des blessures non guéries</li>
+						</ul>
+					</div>
+					
+					<div class="verse-box">
+						<p>"Supportez-vous les uns les autres, et pardonnez-vous réciproquement, si l'un a sujet de se plaindre de l'autre. Comme Christ vous a pardonné, vous aussi, faites de même."</p>
+						<cite>— Colossiens 3:13</cite>
+					</div>
+					
+					<h3>Comment pardonner quand la blessure est profonde ?</h3>
+					
+					<div class="points-list">
+						<h4>Un guide pratique en 7 étapes :</h4>
+						<ul>
+							<li><strong>Étape 1 :</strong> Reconnaître la blessure et l'amener à Dieu dans la prière</li>
+							<li><strong>Étape 2 :</strong> Prendre conscience du pardon que nous avons reçu en Christ</li>
+							<li><strong>Étape 3 :</strong> Prendre la décision de pardonner (un acte de la volonté, pas un sentiment)</li>
+							<li><strong>Étape 4 :</strong> Bénir ceux qui nous ont offensés (Matthieu 5:44)</li>
+							<li><strong>Étape 5 :</strong> Demander à Dieu de guérir les souvenirs douloureux</li>
+							<li><strong>Étape 6 :</strong> Recevoir la libération et la paix qui en découlent</li>
+							<li><strong>Étape 7 :</strong> Témoigner de ce que Dieu a fait pour encourager d'autres personnes</li>
+						</ul>
+					</div>
+					
+					<h3>Témoignages de guérison par le pardon</h3>
+					
+					<p>Cette prédication inclut plusieurs témoignages émouvants de personnes qui ont expérimenté une libération miraculeuse après avoir choisi de pardonner. Vous serez touché par ces histoires vraies de réconciliation et de restauration.</p>
+					
+					<div class="verse-box">
+						<p>"Heureux ceux dont les iniquités sont pardonnées, et dont les péchés sont couverts !"</p>
+						<cite>— Romains 4:7</cite>
+					</div>
+					
+					<p>Que vous ayez besoin de pardonner à quelqu'un ou de recevoir le pardon, cette prédication vous guidera pas à pas vers la liberté que Dieu désire pour vous.</p>
+				`,
+				whatsappMessage: "Bonjour, je souhaite recevoir la prédication complète sur le pardon avec les notes d'étude. Merci de me l'envoyer."
+			},
+			2: {
+				title: "Développer une Vie de Prière Efficace et Constante",
+				category: "Enseignement",
+				author: "Frère David",
+				date: "10 Mars 2025",
+				duration: "30 minutes",
+				views: "1.8k",
+				image: "images/post-2.jpg",
+				excerpt: "Apprenez à construire une relation profonde avec Dieu à travers la prière.",
+				description: `
+					<div class="verse-box">
+						<p>"Priez sans cesse."</p>
+						<cite>— 1 Thessaloniciens 5:17</cite>
+					</div>
+					
+					<p>La prière est le souffle de l'âme chrétienne, le moyen par lequel nous communiquons avec notre Père céleste. Pourtant, beaucoup de croyants luttent pour maintenir une vie de prière constante et profonde. Dans cet enseignement pratique, Frère David partage des principes bibliques et des méthodes éprouvées pour développer une communion intime et régulière avec Dieu.</p>
+					
+					<h3>Pourquoi la prière est-elle si importante ?</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>La prière établit une relation personnelle avec Dieu :</strong> Plus qu'une religion, le christianisme est une relation</li>
+							<li><strong>La prière aligne notre volonté sur celle de Dieu :</strong> "Non pas ma volonté, mais la tienne" (Luc 22:42)</li>
+							<li><strong>La prière est le canal de la puissance divine :</strong> "Vous ne possédez pas parce que vous ne demandez pas" (Jacques 4:2)</li>
+							<li><strong>La prière nous transforme :</strong> En passant du temps avec Dieu, nous devenons plus semblables à Lui</li>
+							<li><strong>La prière est un combat spirituel :</strong> "Car nous n'avons pas à lutter contre la chair et le sang" (Éphésiens 6:12)</li>
+						</ul>
+					</div>
+					
+					<h3>Le modèle de prière enseigné par Jésus</h3>
+					
+					<div class="verse-box">
+						<p>"Voici donc comment vous devez prier : Notre Père qui es aux cieux ! Que ton nom soit sanctifié ; que ton règne vienne ; que ta volonté soit faite sur la terre comme au ciel."</p>
+						<cite>— Matthieu 6:9-13</cite>
+					</div>
+					
+					<div class="points-list">
+						<h4>Décomposons le "Notre Père" :</h4>
+						<ul>
+							<li><strong>"Notre Père" :</strong> L'adoration et l'intimité</li>
+							<li><strong>"Que ton nom soit sanctifié" :</strong> La reconnaissance de la sainteté de Dieu</li>
+							<li><strong>"Que ton règne vienne" :</strong> La soumission à l'autorité divine</li>
+							<li><strong>"Que ta volonté soit faite" :</strong> L'abandon et la confiance</li>
+							<li><strong>"Donne-nous aujourd'hui notre pain quotidien" :</strong> La dépendance pour les besoins matériels</li>
+							<li><strong>"Pardonne-nous nos offenses" :</strong> La confession et le pardon</li>
+							<li><strong>"Ne nous induis pas en tentation" :</strong> La protection spirituelle</li>
+							<li><strong>"Car c'est à toi qu'appartiennent le règne, la puissance et la gloire" :</strong> La louange finale</li>
+						</ul>
+					</div>
+					
+					<h3>Plan d'étude en 7 jours pour développer votre vie de prière</h3>
+					
+					<div class="points-list">
+						<h4>Jour 1 : Établir un lieu et un moment fixes</h4>
+						<p>Jésus lui-même avait l'habitude de se retirer dans des lieux déserts pour prier (Luc 5:16). Choisissez un endroit calme et un moment de la journée où vous êtes le plus alerte.</p>
+						
+						<h4>Jour 2 : Commencer par la louange et l'adoration</h4>
+						<p>Avant de présenter vos requêtes, prenez le temps de magnifier Dieu pour qui Il est. Utilisez les Psaumes comme guide.</p>
+						
+						<h4>Jour 3 : Intégrer la confession des péchés</h4>
+						<p>Un cœur pur peut s'approcher de Dieu avec assurance. Passez en revue votre journée et confessez vos manquements.</p>
+						
+						<h4>Jour 4 : Prier les Écritures</h4>
+						<p>Utilisez les promesses de la Bible comme base de vos prières. Priez les Psaumes, les prières de Paul, les paroles de Jésus.</p>
+						
+						<h4>Jour 5 : Développer l'intercession</h4>
+						<p>Priez pour les autres : votre famille, l'église, les nations, les autorités. Tenez un carnet de prière.</p>
+						
+						<h4>Jour 6 : Apprendre à écouter Dieu</h4>
+						<p>La prière est un dialogue. Après avoir parlé, prenez le temps d'écouter ce que Dieu veut vous dire.</p>
+						
+						<h4>Jour 7 : Jeûne et prière</h4>
+						<p>Découvrez comment le jeûne associé à la prière démultiplie votre puissance spirituelle.</p>
+					</div>
+					
+					<div class="highlight">
+						<p><strong>Ressource bonus :</strong> Un guide PDF de 30 jours de prière basé sur les Écritures est disponible pour ceux qui demandent cet enseignement complet sur WhatsApp.</p>
+					</div>
+					
+					<div class="verse-box">
+						<p>"Jusqu'à présent vous n'avez rien demandé en mon nom. Demandez, et vous recevrez, afin que votre joie soit parfaite."</p>
+						<cite>— Jean 16:24</cite>
+					</div>
+				`,
+				whatsappMessage: "Bonjour, je souhaite recevoir l'enseignement complet sur la vie de prière avec le guide de 30 jours. Merci de me l'envoyer."
+			},
+			3: {
+				title: "L'Espérance en Christ au Milieu des Tempêtes de la Vie",
+				category: "Prédication",
+				author: "Pasteur Marc",
+				date: "5 Mars 2025",
+				duration: "50 minutes",
+				views: "3.2k",
+				image: "images/post-3.jpg",
+				excerpt: "Une prédication encourageante pour ceux qui traversent des moments difficiles.",
+				description: `
+					<div class="verse-box">
+						<p>"Nous sommes pressés de toutes parts, mais non pas réduits à l'extrémité ; dans la détresse, mais non dans le désespoir."</p>
+						<cite>— 2 Corinthiens 4:8</cite>
+					</div>
+					
+					<p>Les tempêtes de la vie sont inévitables. Pertes d'emploi, maladies, deuils, conflits familiaux, déceptions... Personne n'est épargné. Mais en Christ, nous avons une espérance qui ne déçoit pas, une ancre pour l'âme, sûre et solide. Cette prédication apporte une lumière dans les moments les plus sombres.</p>
+					
+					<h3>Pourquoi Dieu permet-il les tempêtes ?</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>Pour éprouver notre foi :</strong> "Afin que l'épreuve de votre foi, plus précieuse que l'or périssable qui cependant est éprouvé par le feu, ait pour résultat la louange, la gloire et l'honneur" (1 Pierre 1:7)</li>
+							<li><strong>Pour nous apprendre à dépendre de Lui :</strong> Quand nous sommes faibles, c'est alors que nous sommes forts (2 Corinthiens 12:10)</li>
+							<li><strong>Pour développer notre caractère :</strong> "La tribulation produit la persévérance, la persévérance la victoire dans l'épreuve, et cette victoire l'espérance" (Romains 5:3-4)</li>
+							<li><strong>Pour nous préparer à consoler les autres :</strong> "Dieu nous console dans toutes nos afflictions, afin que par la consolation dont nous sommes l'objet de la part de Dieu, nous puissions consoler ceux qui se trouvent dans l'affliction" (2 Corinthiens 1:4)</li>
+						</ul>
+					</div>
+					
+					<h3>Jésus calme la tempête (Marc 4:35-41)</h3>
+					
+					<div class="verse-box">
+						<p>"Il se leva, menaça le vent, et dit à la mer : Silence ! tais-toi ! Et le vent cessa, et il y eut un grand calme."</p>
+						<cite>— Marc 4:39</cite>
+					</div>
+					
+					<div class="points-list">
+						<h4>Leçons de ce passage :</h4>
+						<ul>
+							<li><strong>Jésus est dans la barque avec nous :</strong> Même quand Il semble dormir, Il est présent</li>
+							<li><strong>Les tempêtes peuvent survenir même quand nous obéissons :</strong> Les disciples ont obéi à Jésus en traversant le lac</li>
+							<li><strong>Jésus a autorité sur toute circonstance :</strong> Un mot de Lui suffit pour calmer la tempête</li>
+							<li><strong>Après la tempête, la foi grandit :</strong> "Quel est donc celui-ci, à qui obéissent même le vent et la mer ?"</li>
+						</ul>
+					</div>
+					
+					<h3>L'espérance chrétienne : une ancre pour l'âme</h3>
+					
+					<p>L'espérance biblique n'est pas un optimisme vague ou un "on verra bien". C'est une attente confiante basée sur les promesses infaillibles de Dieu. Voici ce qui fonde notre espérance :</p>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>La présence constante de Dieu :</strong> "Je suis avec vous tous les jours, jusqu'à la fin du monde" (Matthieu 28:20)</li>
+							<li><strong>La fidélité de Dieu :</strong> "Celui qui vous a appelés est fidèle, et c'est lui qui le fera" (1 Thessaloniciens 5:24)</li>
+							<li><strong>La résurrection de Jésus :</strong> Christ est ressuscité, et nous ressusciterons avec Lui</li>
+							<li><strong>Les promesses d'avenir :</strong> "Je reviendrai et je vous prendrai avec moi" (Jean 14:3)</li>
+							<li><strong>La victoire finale :</strong> "Il essuiera toute larme de leurs yeux" (Apocalypse 21:4)</li>
+						</ul>
+					</div>
+					
+					<h3>Témoignage personnel du Pasteur Marc</h3>
+					
+					<p>Cette prédication est née d'une période particulièrement difficile dans la vie du Pasteur Marc, lorsqu'il a perdu son père et que sa femme a été diagnostiquée d'une maladie grave. Avec une vulnérabilité touchante, il partage comment Dieu l'a soutenu durant cette épreuve, comment son espérance s'est renforcée, et comment la communauté s'est rassemblée pour prier.</p>
+					
+					<div class="verse-box">
+						<p>"Que le Dieu de l'espérance vous remplisse de toute joie et de toute paix dans la foi, pour que vous abondiez en espérance, par la puissance du Saint-Esprit."</p>
+						<cite>— Romains 15:13</cite>
+					</div>
+					
+					<h3>Pratique : Comment garder l'espérance dans la tempête</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li>1. Parlez à Dieu de votre situation (Philippiens 4:6-7)</li>
+							<li>2. Parlez-vous à vous-même des promesses de Dieu (Psaume 42:5)</li>
+							<li>3. Entourez-vous de croyants qui fortifient votre foi</li>
+							<li>4. Rappelez-vous les fidélités passées de Dieu</li>
+							<li>5. Fixez vos yeux sur Jésus, l'auteur et le consommateur de la foi (Hébreux 12:2)</li>
+						</ul>
+					</div>
+				`,
+				whatsappMessage: "Bonjour, je traverse une période difficile et je souhaite recevoir la prédication sur l'espérance. Merci de me l'envoyer avec les notes d'étude."
+			},
+			4: {
+				title: "Le Rôle de l'Adoration dans notre Vie Spirituelle",
+				category: "Enseignement",
+				author: "Sœur Esther",
+				date: "28 Février 2025",
+				duration: "35 minutes",
+				views: "1.5k",
+				image: "images/post-4.jpg",
+				excerpt: "Comprenez la véritable signification de l'adoration selon la Bible.",
+				description: `
+					<div class="verse-box">
+						<p>"Dieu est Esprit, et il faut que ceux qui l'adorent l'adorent en esprit et en vérité."</p>
+						<cite>— Jean 4:24</cite>
+					</div>
+					
+					<p>Qu'est-ce que la véritable adoration ? Est-ce seulement chanter des cantiques le dimanche matin ? Sœur Esther, responsable du groupe de louange, nous emmène dans une exploration profonde de ce que signifie adorer Dieu de tout notre être, en tout temps et en tout lieu.</p>
+					
+					<h3>Les différents types d'adoration dans la Bible</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>L'adoration communautaire :</strong> Le peuple rassemblé pour louer Dieu (Psaume 95)</li>
+							<li><strong>L'adoration personnelle :</strong> David dans sa chambre, Daniel priant trois fois par jour</li>
+							<li><strong>L'adoration par la musique :</strong> Les Psaumes, les cantiques, les instruments</li>
+							<li><strong>L'adoration par la Parole :</strong> Méditer et proclamer les Écritures</li>
+							<li><strong>L'adoration par l'obéissance :</strong> "L'amour consiste à marcher selon ses commandements" (2 Jean 1:6)</li>
+							<li><strong>L'adoration par le service :</strong> "Quoi que vous fassiez, faites tout pour la gloire de Dieu" (1 Corinthiens 10:31)</li>
+							<li><strong>L'adoration par les dons :</strong> Donner avec joie et générosité</li>
+						</ul>
+					</div>
+					
+					<h3>L'adoration comme style de vie</h3>
+					
+					<div class="verse-box">
+						<p>"Je vous exhorte donc, frères, par les compassions de Dieu, à offrir vos corps comme un sacrifice vivant, saint, agréable à Dieu, ce qui sera de votre part un culte raisonnable."</p>
+						<cite>— Romains 12:1</cite>
+					</div>
+					
+					<p>L'adoration ne se limite pas à un moment dans une église. C'est une attitude du cœur qui se manifeste dans chaque aspect de notre vie quotidienne.</p>
+					
+					<div class="points-list">
+						<h4>Comment adorer au quotidien :</h4>
+						<ul>
+							<li><strong>Au travail :</strong> Travailler avec excellence comme pour le Seigneur</li>
+							<li><strong>En famille :</strong> Aimer et servir les membres de sa famille</li>
+							<li><strong>Dans les épreuves :</strong> Remercier Dieu même quand c'est difficile (Job 1:21)</li>
+							<li><strong>Dans la solitude :</strong> Méditer et prier</li>
+							<li><strong>Dans nos paroles :</strong> Parler avec grâce et vérité</li>
+						</ul>
+					</div>
+					
+					<h3>Comment passer de la louange superficielle à l'adoration profonde</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>1. La préparation du cœur :</strong> Se repentir et se purifier avant d'adorer</li>
+							<li><strong>2. La connaissance de Dieu :</strong> Plus on connaît Dieu, plus on L'aime et L'adore</li>
+							<li><strong>3. L'intentionnalité :</strong> Choisir d'adorer, pas seulement quand on en a envie</li>
+							<li><strong>4. La vulnérabilité :</strong> Se donner entièrement à Dieu sans retenue</li>
+							<li><strong>5. La persévérance :</strong> Adorer même dans les sécheresses spirituelles</li>
+						</ul>
+					</div>
+					
+					<h3>Le rôle de la musique dans l'adoration</h3>
+					
+					<p>Sœur Esther partage son expérience en tant que responsable de louange :</p>
+					
+					<div class="points-list">
+						<ul>
+							<li>Le choix des cantiques doit être guidé par l'Esprit</li>
+							<li>La technique musicale au service de l'onction</li>
+							<li>L'importance de la préparation musicale et spirituelle</li>
+							<li>Comment gérer les distractions pendant l'adoration</li>
+							<li>Former une équipe de louange unie et spirituelle</li>
+						</ul>
+					</div>
+					
+					<div class="verse-box">
+						<p>"Je bénirai l'Éternel en tout temps ; sa louange sera toujours dans ma bouche."</p>
+						<cite>— Psaume 34:2</cite>
+					</div>
+					
+					<h3>Application pratique</h3>
+					
+					<p>Cet enseignement inclut des exercices pratiques pour développer votre vie d'adoration :</p>
+					
+					<div class="points-list">
+						<ul>
+							<li>Tenir un journal d'adoration</li>
+							<li>Créer une playlist de louange personnelle</li>
+							<li>Apprendre de nouveaux cantiques basés sur les Écritures</li>
+							<li>Pratiquer l'adoration en famille</li>
+							<li>Rejoindre l'équipe de louange de votre église</li>
+						</ul>
+					</div>
+					
+					<div class="highlight">
+						<p><strong>Ressource :</strong> Une playlist Spotify avec 50 chants d'adoration est partagée avec ceux qui demandent cet enseignement sur WhatsApp.</p>
+					</div>
+				`,
+				whatsappMessage: "Bonjour, je souhaite recevoir l'enseignement complet sur l'adoration avec la playlist. Merci de me l'envoyer."
+			},
+			5: {
+				title: "Comment s'Impliquer : Servir Dieu avec ses Dons et Talents",
+				category: "Enseignement",
+				author: "Frère David",
+				date: "20 Février 2025",
+				duration: "40 minutes",
+				views: "1.2k",
+				image: "images/post-5.jpg",
+				excerpt: "Découvrez comment identifier vos dons spirituels et servir efficacement.",
+				description: `
+					<div class="verse-box">
+						<p>"Comme de bons dispensateurs des diverses grâces de Dieu, que chacun de vous mette au service des autres le don qu'il a reçu."</p>
+						<cite>— 1 Pierre 4:10</cite>
+					</div>
+					
+					<p>Dieu a donné à chaque croyant des dons spirituels et des talents naturels pour servir dans l'Église et être une bénédiction pour le monde. Mais comment les identifier ? Comment les développer ? Et comment trouver sa place dans le corps de Christ ? Cet enseignement répond à ces questions essentielles.</p>
+					
+					<h3>Les différents types de dons dans la Bible</h3>
+					
+					<div class="points-list">
+						<h4>Les dons de grâce (Romains 12:6-8)</h4>
+						<ul>
+							<li><strong>Prophétie :</strong> Parler de la part de Dieu pour édifier, exhorter, consoler</li>
+							<li><strong>Service :</strong> Aider pratiquement les autres</li>
+							<li><strong>Enseignement :</strong> Expliquer et appliquer la Parole de Dieu</li>
+							<li><strong>Exhortation :</strong> Encourager et motiver</li>
+							<li><strong>Donner :</strong> Partager généreusement ses ressources</li>
+							<li><strong>Direction :</strong> Conduire et organiser</li>
+							<li><strong>Compassion :</strong> Avoir de la miséricorde et secourir</li>
+						</ul>
+					</div>
+					
+					<div class="points-list">
+						<h4>Les dons spirituels (1 Corinthiens 12:8-10)</h4>
+						<ul>
+							<li>Parole de sagesse</li>
+							<li>Parole de connaissance</li>
+							<li>Foi</li>
+							<li>Dons de guérisons</li>
+							<li>Opération de miracles</li>
+							<li>Prophétie</li>
+							<li>Discernement des esprits</li>
+							<li>Diversité de langues</li>
+							<li>Interprétation des langues</li>
+						</ul>
+					</div>
+					
+					<div class="points-list">
+						<h4>Les ministères (Éphésiens 4:11)</h4>
+						<ul>
+							<li>Apôtres</li>
+							<li>Prophètes</li>
+							<li>Évangélistes</li>
+							<li>Pasteurs</li>
+							<li>Enseignants</li>
+						</ul>
+					</div>
+					
+					<h3>Comment découvrir vos dons</h3>
+					
+					<div class="points-list">
+						<h4>Un processus en 5 étapes :</h4>
+						<ul>
+							<li><strong>1. La prière :</strong> Demandez à Dieu de vous révéler vos dons</li>
+							<li><strong>2. L'étude :</strong> Étudiez ce que la Bible dit sur les dons</li>
+							<li><strong>3. L'expérimentation :</strong> Essayez différents services</li>
+							<li><strong>4. La confirmation :</strong> Écoutez ce que les autres disent de vos aptitudes</li>
+							<li><strong>5. La formation :</strong> Développez vos dons par la pratique et l'enseignement</li>
+						</ul>
+					</div>
+					
+					<div class="verse-box">
+						<p>"C'est lui qui a fait les uns apôtres, les autres prophètes, les autres évangélistes, les autres pasteurs et docteurs, pour le perfectionnement des saints en vue de l'œuvre du ministère et de l'édification du corps de Christ."</p>
+						<cite>— Éphésiens 4:11-12</cite>
+					</div>
+					
+					<h3>Trouver sa place dans l'Église</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>L'image du corps :</strong> Chaque membre est important (1 Corinthiens 12)</li>
+							<li><strong>La diversité dans l'unité :</strong> Des dons différents pour un même but</li>
+							<li><strong>L'importance des petits services :</strong> La fidélité dans les petites choses</li>
+							<li><strong>Travailler en équipe :</strong> Complémentarité et collaboration</li>
+						</ul>
+					</div>
+					
+					<h3>Servir avec joie et efficacité</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>Servir par amour :</strong> "Le Fils de l'homme est venu, non pour être servi, mais pour servir" (Matthieu 20:28)</li>
+							<li><strong>Servir avec humilité :</strong> "Dieu résiste aux orgueilleux, mais il fait grâce aux humbles" (Jacques 4:6)</li>
+							<li><strong>Servir avec excellence :</strong> "Fais de ton mieux pour te présenter devant Dieu" (2 Timothée 2:15)</li>
+							<li><strong>Servir sans se brûler :</strong> L'importance du repos et de l'équilibre</li>
+						</ul>
+					</div>
+					
+					<h3>Les différents ministères dans l'Église</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>Enfants :</strong> École du dimanche, garderie</li>
+							<li><strong>Jeunes :</strong> Groupes de jeunes, camps</li>
+							<li><strong>Louange :</strong> Chorale, musiciens, sonorisation</li>
+							<li><strong>Accueil :</strong> Parking, bienvenue, nouveaux venus</li>
+							<li><strong>Prière :</strong> Intercession, veilles de prière</li>
+							<li><strong>Enseignement :</strong> Groupes de maison, études bibliques</li>
+							<li><strong>Social :</strong> Aide aux démunis, visites</li>
+							<li><strong>Administration :</strong> Comptabilité, secrétariat</li>
+							<li><strong>Technique :</strong> Média, live, réseaux sociaux</li>
+						</ul>
+					</div>
+					
+					<div class="highlight">
+						<p><strong>Test gratuit :</strong> Un questionnaire d'évaluation des dons spirituels est disponible pour ceux qui demandent cet enseignement complet sur WhatsApp. Découvrez vos doms en 15 minutes !</p>
+					</div>
+				`,
+				whatsappMessage: "Bonjour, je souhaite recevoir l'enseignement sur les dons spirituels et le test d'évaluation. Merci de me l'envoyer."
+			},
+			6: {
+				title: "Des Témoignages Inspirants de notre Communauté",
+				category: "Témoignage",
+				author: "Communauté",
+				date: "15 Février 2025",
+				duration: "25 minutes",
+				views: "4.1k",
+				image: "images/post-6.jpg",
+				excerpt: "Des histoires vraies de transformation et de miracles.",
+				description: `
+					<div class="verse-box">
+						<p>"Ils l'ont vaincu à cause du sang de l'agneau et à cause de la parole de leur témoignage."</p>
+						<cite>— Apocalypse 12:11</cite>
+					</div>
+					
+					<p>Les témoignages sont puissants car ils démontrent que Dieu agit encore aujourd'hui ! Cette compilation de témoignages authentiques de notre communauté montre comment Dieu transforme des vies, guérit des maladies, restaure des familles et pourvoit miraculeusement.</p>
+					
+					<h3>Témoignage 1 : Guérison miraculeuse d'un cancer</h3>
+					
+					<p>Marie, 45 ans, a été diagnostiquée d'un cancer du sein à un stade avancé. Les médecins donnaient peu d'espoir. L'église s'est rassemblée pour prier, jeûner et intercéder. Après plusieurs mois de traitement et de prière intense, les scanners ont montré une disparition complète des cellules cancéreuses. Les médecins parlent de rémission spontanée inexplicable, mais Marie sait que c'est Dieu qui l'a guérie. Aujourd'hui, elle témoigne dans les églises pour encourager la foi des autres.</p>
+					
+					<div class="verse-box">
+						<p>"Je suis l'Éternel qui te guérit."</p>
+						<cite>— Exode 15:26</cite>
+					</div>
+					
+					<h3>Témoignage 2 : Restauration d'un mariage au bord du divorce</h3>
+					
+					<p>Jean et Sophie étaient mariés depuis 15 ans mais traversaient une crise profonde. L'infidélité, les disputes constantes, la communication rompue. Le divorce semblait inévitable. Un couple de l'église les a pris sous son aile, priant avec eux, les conseillant selon la Parole. Progressivement, Dieu a restauré leur amour. Aujourd'hui, ils animent des séminaires sur le mariage et forment d'autres couples.</p>
+					
+					<h3>Témoignage 3 : Délivrance de l'addiction</h3>
+					
+					<p>Paul a été dépendant à l'alcool pendant 15 ans. Il avait tout perdu : famille, travail, santé. Un jour, il est entré dans l'église par hasard, désespéré. L'équipe de prière a prié pour lui. Il a ressenti une libération immédiate et n'a plus jamais touché à l'alcool depuis 5 ans. Il sert maintenant dans l'équipe de prière pour aider d'autres personnes addictes.</p>
+					
+					<h3>Témoignage 4 : Provision miraculeuse</h3>
+					
+					<p>La famille K. allait être expulsée de son logement, incapable de payer le loyer depuis plusieurs mois. La mère a prié et mis une annonce en ligne pour chercher de l'aide. Un inconnu a payé intégralement leur dette de 6 mois sans rien demander en retour. Ils ont découvert plus tard que c'était un frère d'une autre église qui avait été guidé par Dieu.</p>
+					
+					<h3>Témoignage 5 : Conversion spectaculaire</h3>
+					
+					<p>Amadou, musulman pratiquant, a eu une vision de Jésus dans un rêve. Il a cherché à comprendre, a rencontré des chrétiens, a étudié la Bible. Après plusieurs mois, il a donné sa vie à Christ, malgré l'opposition violente de sa famille. Aujourd'hui, il est pasteur et plante des églises dans des régions musulmanes.</p>
+					
+					<h3>Comment partager votre témoignage</h3>
+					
+					<div class="points-list">
+						<ul>
+							<li><strong>Structure simple :</strong> Avant - Comment j'ai rencontré Jésus - Après</li>
+							<li><strong>Soyez honnête :</strong> N'exagérez pas, racontez votre histoire vraie</li>
+							<li><strong>Glorifiez Dieu :</strong> Le but est de montrer ce que Dieu a fait, pas de se mettre en avant</li>
+							<li><strong>Soyez prêt :</strong> Ayez votre témoignage prêt à partager en 3 minutes</li>
+						</ul>
+					</div>
+					
+					<div class="verse-box">
+						<p>"Venez, écoutez, vous tous qui craignez Dieu, et je raconterai ce qu'il a fait à mon âme."</p>
+						<cite>— Psaume 66:16</cite>
+					</div>
+					
+					<div class="highlight">
+						<p><strong>Partagez votre histoire :</strong> Si vous avez un témoignage à partager, contactez-nous sur WhatsApp. Votre histoire pourrait encourager des milliers de personnes !</p>
+					</div>
+				`,
+				whatsappMessage: "Bonjour, je souhaite recevoir le recueil complet des témoignages. Merci de me l'envoyer. J'aimerais aussi savoir comment partager mon propre témoignage."
+			}
+		};
+
+		// ===== OUVERTURE DE LA MODALE =====
+		function openArticleModal(articleId) {
+			const article = articles[articleId];
+			if (!article) return;
+			
+			const modalContent = document.getElementById('modalContent');
+			const modal = document.getElementById('articleModal');
+			
+			modalContent.innerHTML = `
+				<div class="modal-header">
+					<h2>${article.title}</h2>
+					<div class="modal-meta">
+						<span class="modal-meta-item"><i class="fas fa-microphone-alt"></i> <strong>Catégorie :</strong> ${article.category}</span>
+						<span class="modal-meta-item"><i class="fas fa-user"></i> <strong>Auteur :</strong> ${article.author}</span>
+						<span class="modal-meta-item"><i class="far fa-calendar-alt"></i> <strong>Date :</strong> ${article.date}</span>
+						<span class="modal-meta-item"><i class="fas fa-clock"></i> <strong>Durée :</strong> ${article.duration}</span>
+						<span class="modal-meta-item"><i class="fas fa-eye"></i> <strong>Vues :</strong> ${article.views}</span>
+					</div>
+				</div>
+				
+				<div class="modal-image">
+					<img src="${article.image}" alt="${article.title} - christ en nous">
+				</div>
+				
+				<div class="modal-description">
+					${article.description}
+				</div>
+				
+				<div class="modal-whatsapp">
+					<h3>Recevez cet article complet sur WhatsApp</h3>
+					<p>Cliquez sur le bouton ci-dessous pour recevoir la version complète de cet article (PDF, notes d'étude, audio, ressources supplémentaires)</p>
+					<a href="https://wa.me/22384876466?text=${encodeURIComponent(article.whatsappMessage)}" target="_blank" class="modal-whatsapp-btn">
+						<i class="fab fa-whatsapp"></i>
+						Recevoir sur WhatsApp
+					</a>
+					<p class="small"><i class="fas fa-lock"></i> Gratuit - Réponse sous 5 minutes</p>
+				</div>
+			`;
+			
+			modal.classList.add('active');
+			document.body.style.overflow = 'hidden';
+			
+			// Envoi d'un événement pour les analytics
+			console.log(`Article ouvert : ${article.title}`);
+		}
+
+		// ===== FERMETURE DE LA MODALE =====
+		function closeModal() {
+			const modal = document.getElementById('articleModal');
+			modal.classList.remove('active');
+			document.body.style.overflow = 'auto';
+		}
+
+		// Fermer la modale avec la touche Echap
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape') {
+				closeModal();
+			}
+		});
+
+		// Fermer la modale en cliquant sur l'overlay
+		document.getElementById('articleModal').addEventListener('click', function(e) {
+			if (e.target === this) {
+				closeModal();
+			}
+		});
+
+		// ===== FILTRAGE PAR CATÉGORIE =====
+		function filterCategory(category, element) {
+			// Mettre à jour les boutons actifs
+			document.querySelectorAll('.category-btn').forEach(btn => {
+				btn.classList.remove('active');
+			});
+			element.classList.add('active');
+			
+			// Filtrer les articles
+			const articles = document.querySelectorAll('.blog-item-container');
+			articles.forEach(article => {
+				if (category === 'all' || article.dataset.category === category) {
+					article.style.display = 'block';
+				} else {
+					article.style.display = 'none';
+				}
+			});
+		}
+
+		// ===== RECHERCHE D'ARTICLES =====
+		function searchBlog() {
+			const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+			const articles = document.querySelectorAll('.blog-item-container');
+			let found = false;
+			
+			articles.forEach(article => {
+				const title = article.querySelector('h2').textContent.toLowerCase();
+				const excerpt = article.querySelector('.post-excerpt').textContent.toLowerCase();
+				
+				if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
+					article.style.display = 'block';
+					found = true;
+				} else {
+					article.style.display = 'none';
+				}
+			});
+			
+			if (!found && searchTerm !== '') {
+				// Proposer de contacter WhatsApp si aucun résultat
+				if (confirm('Aucun article trouvé. Voulez-vous nous contacter sur WhatsApp pour une demande spécifique ?')) {
+					window.open(`https://wa.me/22384876466?text=${encodeURIComponent('Bonjour, je recherche des informations sur : ' + searchTerm)}`, '_blank');
+				}
+			}
+		}
+
+		// ===== COMPTEUR DE VUES DYNAMIQUE (simulation) =====
+		setInterval(() => {
+			document.querySelectorAll('.post-meta span:last-child').forEach(el => {
+				if (Math.random() > 0.7) {
+					const currentViews = parseInt(el.textContent.replace(/[^0-9]/g, ''));
+					const newViews = currentViews + Math.floor(Math.random() * 3);
+					el.innerHTML = `<i class="fas fa-eye"></i> ${newViews.toLocaleString()} vues`;
+				}
+			});
+		}, 300000); // Mise à jour toutes les 5 minutes
+
+		// ===== GESTION DES ERREURS D'IMAGES =====
+		document.querySelectorAll('img').forEach(img => {
+			img.onerror = function() {
+				console.log('Image non trouvée:', this.src);
+				this.src = 'images/default-blog.jpg';
+			};
+		});
+
+		console.log('Blog professionnel chargé avec modales de description détaillées !');
+	</script>
+</body>
+</html>

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- SEO ULTRA OPTIMISÉ pour la page Prédications -->
+	<title>Nos Prédications Chrétiennes | Messages de Foi et Enseignements Bibliques - christ en nous</title>
+	<meta name="description" content="Écoutez ou regardez nos prédications chrétiennes : messages de foi, enseignements bibliques, séries complètes. Fortifiez votre relation avec Dieu avec nos sermons audio et vidéo.">
+	<meta name="keywords" content="prédications chrétiennes, sermons évangéliques, messages de foi, enseignements bibliques, prédications audio, prédications vidéo, pasteur David Oyedepo, études bibliques, messages chrétiens, sermons en ligne">
+	<meta name="author" content="christ en nous">
+	<meta name="robots" content="index, follow">
+	<meta name="revisit-after" content="3 days">
+	
+	<!-- Open Graph pour les réseaux sociaux -->
+	<meta property="og:title" content="Nos Prédications Chrétiennes | christ en nous">
+	<meta property="og:description" content="Découvrez nos prédications pour fortifier votre foi et approfondir votre connaissance de la Bible.">
+	<meta property="og:image" content="images/og-sermons.jpg">
+	<meta property="og:url" content="https://christennous.org/sermons">
+	<meta property="og:type" content="website">
+	
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Nos Prédications Chrétiennes">
+	<meta name="twitter:description" content="Messages de foi et enseignements bibliques">
+	<meta name="twitter:image" content="images/twitter-sermons.jpg">
+	
+	<!-- Canonical URL -->
+	<link rel="canonical" href="https://christennous.org/sermons">
+	
+	<link rel="shortcut icon" type="image/x-icon" href="images/favico.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	<link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
+	<link href="css/slicknav.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link href="css/all.css" rel="stylesheet" media="screen">
+	<link href="css/animate.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/mousecursor.css">
+	<link rel="stylesheet" href="css/plyr.css">
+	<link href="css/custom.css" rel="stylesheet" media="screen">
+	
+	<!-- Styles supplémentaires pour les nouvelles fonctionnalités -->
+	<style>
+		/* Ces styles respectent votre design existant */
+		.whatsapp-badge {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			background: #25D366;
+			color: white;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 20px;
+			z-index: 10;
+			box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+			transition: all 0.3s ease;
+			cursor: pointer;
+		}
+		
+		.whatsapp-badge:hover {
+			transform: scale(1.1) rotate(10deg);
+			background: #128C7E;
+		}
+		
+		.sermons-image {
+			position: relative;
+			cursor: pointer;
+			overflow: hidden;
+		}
+		
+		.sermons-image img {
+			transition: transform 0.5s ease;
+		}
+		
+		.sermons-image:hover img {
+			transform: scale(1.05);
+		}
+		
+		.sermons-image::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(37, 211, 102, 0.1);
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+		
+		.sermons-image:hover::after {
+			opacity: 1;
+		}
+		
+		.sermons-audio-icon a {
+			transition: all 0.3s ease;
+		}
+		
+		.sermons-audio-icon a:hover {
+			transform: scale(1.2);
+			background: #25D366;
+			border-radius: 50%;
+		}
+		
+		.whatsapp-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: #25D366;
+			color: white;
+			padding: 10px 20px;
+			border-radius: 50px;
+			text-decoration: none;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			margin: 5px;
+		}
+		
+		.whatsapp-btn:hover {
+			background: #128C7E;
+			color: white;
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+		}
+		
+		/* Style pour la modale de prédication */
+		.sermon-modal {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.8);
+			backdrop-filter: blur(5px);
+			z-index: 9999;
+			overflow-y: auto;
+			padding: 40px 20px;
+		}
+		
+		.sermon-modal.active {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		
+		.modal-content-sermon {
+			background: white;
+			border-radius: 20px;
+			max-width: 900px;
+			width: 100%;
+			max-height: 90vh;
+			overflow-y: auto;
+			position: relative;
+			padding: 30px;
+		}
+		
+		.modal-close {
+			position: sticky;
+			top: 0;
+			float: right;
+			width: 40px;
+			height: 40px;
+			background: #f0f0f0;
+			border: none;
+			border-radius: 50%;
+			font-size: 24px;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.3s ease;
+			z-index: 10;
+		}
+		
+		.modal-close:hover {
+			background: #ff4757;
+			color: white;
+			transform: rotate(90deg);
+		}
+		
+		/* Styles pour la pagination interactive */
+		.pagination {
+			margin-top: 50px;
+		}
+		
+		.pagination li a {
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+		
+		.pagination li a:hover {
+			background: #25D366;
+			color: white;
+			border-color: #25D366;
+		}
+		
+		/* Badge Nouveau */
+		.new-badge {
+			position: absolute;
+			top: 10px;
+			left: 10px;
+			background: #ff4757;
+			color: white;
+			padding: 5px 15px;
+			border-radius: 50px;
+			font-size: 12px;
+			font-weight: 600;
+			z-index: 10;
+			box-shadow: 0 3px 10px rgba(255, 71, 87, 0.3);
+			animation: pulse 2s infinite;
+		}
+		
+		@keyframes pulse {
+			0% { transform: scale(1); }
+			50% { transform: scale(1.05); }
+			100% { transform: scale(1); }
+		}
+		
+		/* Version PDF badge */
+		.pdf-badge {
+			position: absolute;
+			bottom: 10px;
+			right: 10px;
+			background: #dc3545;
+			color: white;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 18px;
+			z-index: 10;
+			box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+			transition: all 0.3s ease;
+			cursor: pointer;
+		}
+		
+		.pdf-badge:hover {
+			transform: scale(1.1) rotate(10deg);
+			background: #c82333;
+		}
+		
+		/* Séries badge */
+		.series-badge {
+			display: inline-block;
+			background: #6c5ce7;
+			color: white;
+			padding: 3px 10px;
+			border-radius: 50px;
+			font-size: 12px;
+			margin-left: 10px;
+		}
+		
+		/* Loader pour la pagination */
+		.loader {
+			display: inline-block;
+			width: 30px;
+			height: 30px;
+			border: 3px solid #f3f3f3;
+			border-top: 3px solid #25D366;
+			border-radius: 50%;
+			animation: spin 1s linear infinite;
+			margin: 20px auto;
+		}
+		
+		@keyframes spin {
+			0% { transform: rotate(0deg); }
+			100% { transform: rotate(360deg); }
+		}
+		
+		/* Statistiques */
+		.sermon-stats {
+			display: flex;
+			gap: 15px;
+			margin: 15px 0;
+			font-size: 14px;
+			color: #666;
+		}
+		
+		.sermon-stats i {
+			color: #25D366;
+			margin-right: 5px;
+		}
+	</style>
+</head>
+<body>
+
+    <!-- Preloader Start -->
+	<div class="preloader"><div class="loading-container"><div class="loading"></div><div id="loading-icon"><img src="images/leloader.svg" alt="Chargement..."></div></div></div>
+	<!-- Preloader End -->
+
+    <!-- Début de l'En-tête -->
+<header class="main-header">
+    <div class="header-sticky">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <!-- Logo du site -->
+                <a class="navbar-brand" href="index.html"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></a>
+                
+                <!-- Menu principal pour ordinateurs -->
+                <div class="collapse navbar-collapse main-menu">
+                    <div class="nav-menu-wrapper">
+                        <ul class="navbar-nav mr-auto" id="menu">
+                            
+                            <!-- Élément de menu : Accueil (avec sous-menu) -->
+                            <li class="nav-item submenu"><a class="nav-link" href="index.html">Accueil</a>
+                                <ul class="sub-menu">
+                                    <li class="nav-item"><a class="nav-link" href="index-2.html">Accueil - Image</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="index-video.html">Accueil - Vidéo</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="index-slider.html">Accueil - Carrousel</a></li>
+                                </ul>
+                            </li>
+                            
+                            <!-- Élément de menu : À Propos -->
+                            <li class="nav-item"><a class="nav-link" href="about.html">À Propos</a></li>
+                            
+                            <!-- Élément de menu : Nos Activités -->
+                            <li class="nav-item"><a class="nav-link" href="service.html">Nos Activités</a></li>
+                            
+                            <!-- Élément de menu : Pages (avec sous-menu) -->
+                            <li class="nav-item submenu"><a class="nav-link" href="#">Pages</a>
+                                <ul>                                        
+                                    <li class="nav-item"><a class="nav-link" href="service-single.html">Détails d'une Activité</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="blog-single.html">Détails d'un Article</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="sermons.html">Prédications</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="sermons-single.html">Détails d'une Prédication</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campaign.html">Campagnes</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campaign-single.html">Détails d'une Campagne</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="ministries.html">Ministères</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="ministry-single.html">Détails d'un Ministère</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="pastor.html">Pasteur</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galerie</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="404.html">Erreur 404</a></li>
+                                </ul>
+                            </li>
+                            
+                            <!-- Élément de menu : Contact -->
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            
+                            <!-- Élément de menu mis en avant : Faire un Don -->
+                            <li class="nav-item highlighted-menu"><a class="nav-link" href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20faire%20un%20don%20au%20ministère%20christ%20en%20nous" target="_blank"><i class="fab fa-whatsapp"></i> Faire un Don</a></li>                               
+                        </ul>
+                    </div>
+                    
+                    <!-- Boutons d'action à droite du menu -->
+                    <div class="header-btn d-inline-flex align-items-center">
+                        <a href="https://wa.me/22384876466" target="_blank" class="btn-default btn-whatsapp mx-3"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère%20christ%20en%20nous" target="_blank" class="btn-default"><i class="fab fa-whatsapp"></i> Soutenir</a>
+                    </div>
+                </div>
+                
+                <!-- Bouton pour afficher le menu sur mobile (hamburger) -->
+                <div class="navbar-toggle"></div>
+            </div>
+        </nav>
+        
+        <!-- Conteneur pour le menu qui s'affichera sur mobile -->
+        <div class="responsive-menu"></div>
+    </div>
+</header>
+<!-- Fin de l'En-tête -->
+
+    <!-- Page Header Start -->
+	<div class="page-header">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-12">
+					<div class="page-header-box">
+						<h1 class="text-anime-style-2" data-cursor="-opaque">Nos Prédications</h1>
+						<!-- Meta données SEO -->
+						<div style="color: rgba(255,255,255,0.8); margin-top: 15px;">
+							<span style="margin-right: 20px;"><i class="fas fa-microphone-alt"></i> 50+ prédications</span>
+							<span style="margin-right: 20px;"><i class="fas fa-headphones"></i> 10k+ écoutes</span>
+							<span><i class="fas fa-video"></i> 5 séries complètes</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Page Header End -->
+
+    <!-- Filtres par série (invisible mais SEO) -->
+    <div style="display: none;" aria-hidden="true">
+        <h2>Séries de prédications disponibles</h2>
+        <ul>
+            <li>Fondations de la Foi</li>
+            <li>Armes Spirituelles</li>
+            <li>Ancrés en Christ</li>
+            <li>Vie Chrétienne</li>
+            <li>La Puissance de la Prière</li>
+            <li>Le Saint-Esprit</li>
+        </ul>
+    </div>
+
+    <!-- Page Sermons Start -->
+    <div class="page-sermons">
+        <div class="container">
+            <div class="row" id="sermonsGrid">
+				<!-- PRÉDICATION 1 - enrichie -->
+                <div class="col-lg-4 col-md-6 sermon-item" data-title="nouvelle vie en christ" data-series="Fondations de la Foi">
+                    <div class="sermons-item wow fadeInUp">
+                        <div class="sermons-image" onclick="openSermonModal(1)">
+                            <figure><a href="javascript:void(0)" class="image-anime" data-cursor-text="Voir"><img src="images/sermons-img-1.jpg" alt="Commencer une Nouvelle Vie en Christ - Prédication chrétienne"></a></figure>
+                            <div class="sermons-meta"><h3>03</h3><p>août</p></div>
+                            <!-- <div class="sermons-audio-icon"><a href="javascript:void(0)" onclick="event.stopPropagation(); playAudio('sermon1.mp3')"><img src="images/audio-play-icon.svg" alt="Écouter l'audio"></a></div> -->
+                            <!-- AJOUT : Badge WhatsApp sur l'image -->
+                            <div class="whatsapp-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Commencer%20une%20Nouvelle%20Vie%20en%20Christ%22%20en%20PDF%20et%20audio','_blank')">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <!-- AJOUT : Badge Nouveau -->
+                            <div class="new-badge">NOUVEAU</div>
+                        </div>
+                        <div class="sermons-body">
+                            <div class="sermons-title"><h2>Commencer une Nouvelle Vie en Christ</h2></div>
+                            <div class="sermons-list">
+                                <ul>
+                                    <li><i class="fa-solid fa-user"></i>Orateur : <span>Pasteur David Oyedepo</span></li>
+                                    <li><i class="fa-solid fa-tag"></i>Série : <span>Fondations de la Foi <span class="series-badge">5 prédications</span></span></li>
+                                </ul>
+                            </div>
+                            <!-- AJOUT : Statistiques -->
+                            <div class="sermon-stats">
+                                <span><i class="fas fa-headphones"></i> 1.2k écoutes</span>
+                                <span><i class="fas fa-download"></i> 450 téléchargements</span>
+                            </div>
+                            <!-- AJOUT : Boutons WhatsApp -->
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Commencer%20une%20Nouvelle%20Vie%20en%20Christ%22%20en%20PDF" target="_blank" class="whatsapp-btn" style="padding: 5px 10px; font-size: 12px;" onclick="event.stopPropagation()">
+                                    <i class="fab fa-whatsapp"></i> PDF
+                                </a>
+                                <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20l'audio%20de%20la%20prédication%20%22Commencer%20une%20Nouvelle%20Vie%20en%20Christ%22" target="_blank" class="whatsapp-btn" style="padding: 5px 10px; font-size: 12px;" onclick="event.stopPropagation()">
+                                    <i class="fab fa-whatsapp"></i> Audio
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRÉDICATION 2 - enrichie -->
+                <div class="col-lg-4 col-md-6 sermon-item" data-title="vaincre les défis par la prière" data-series="Armes Spirituelles">
+                    <div class="sermons-item wow fadeInUp" data-wow-delay="0.25s">
+                        <div class="sermons-image" onclick="openSermonModal(2)">
+                            <figure><a href="javascript:void(0)" class="image-anime" data-cursor-text="Voir"><img src="images/sermons-img-2.jpg" alt="Vaincre les Défis de la Vie par la Prière - Prédication"></a></figure>
+                            <div class="sermons-meta"><h3>10</h3><p>août</p></div>
+                            <!-- <div class="sermons-audio-icon"><a href="javascript:void(0)" onclick="event.stopPropagation(); playAudio('sermon2.mp3')"><img src="images/audio-play-icon.svg" alt="Écouter l'audio"></a></div> -->
+                            <div class="whatsapp-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Vaincre%20les%20Défis%20par%20la%20Prière%22','_blank')">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <!-- AJOUT : Badge PDF -->
+                            <div class="pdf-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20le%20PDF%20de%20la%20prédication%20%22Vaincre%20les%20Défis%22','_blank')">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                        </div>
+                        <div class="sermons-body">
+                            <div class="sermons-title"><h2>Vaincre les Défis de la Vie par la Prière</h2></div>
+                            <div class="sermons-list">
+                                <ul>
+                                    <li><i class="fa-solid fa-user"></i>Orateur : <span>Pasteur David Oyedepo</span></li>
+                                    <li><i class="fa-solid fa-tag"></i>Série : <span>Armes Spirituelles <span class="series-badge">4 prédications</span></span></li>
+                                </ul>
+                            </div>
+                            <div class="sermon-stats">
+                                <span><i class="fas fa-headphones"></i> 2.3k écoutes</span>
+                                <span><i class="fas fa-download"></i> 890 téléchargements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRÉDICATION 3 - enrichie -->
+                <div class="col-lg-4 col-md-6 sermon-item" data-title="espérance au milieu de la tempête" data-series="Ancrés en Christ">
+                    <div class="sermons-item wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="sermons-image" onclick="openSermonModal(3)">
+                            <figure><a href="javascript:void(0)" class="image-anime" data-cursor-text="Voir"><img src="images/sermons-img-3.jpg" alt="Trouver l'Espérance au Milieu de la Tempête - Prédication"></a></figure>
+                            <div class="sermons-meta"><h3>17</h3><p>août</p></div>
+                            <!-- <div class="sermons-audio-icon"><a href="javascript:void(0)" onclick="event.stopPropagation(); playAudio('sermon3.mp3')"><img src="images/audio-play-icon.svg" alt="Écouter l'audio"></a></div> -->
+                            <div class="whatsapp-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Espérance%20au%20Milieu%20de%20la%20Tempête%22','_blank')">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                        </div>
+                        <div class="sermons-body">
+                            <div class="sermons-title"><h2>Trouver l'Espérance au Milieu de la Tempête</h2></div>
+                            <div class="sermons-list">
+                                <ul>
+                                    <li><i class="fa-solid fa-user"></i>Orateur : <span>Pasteur David Oyedepo</span></li>
+                                    <li><i class="fa-solid fa-tag"></i>Série : <span>Ancrés en Christ <span class="series-badge">3 prédications</span></span></li>
+                                </ul>
+                            </div>
+                            <div class="sermon-stats">
+                                <span><i class="fas fa-headphones"></i> 3.1k écoutes</span>
+                                <span><i class="fas fa-download"></i> 1.2k téléchargements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRÉDICATION 4 - enrichie -->
+                <div class="col-lg-4 col-md-6 sermon-item" data-title="bâtir une foi" data-series="Fondations de la Foi">
+                    <div class="sermons-item wow fadeInUp" data-wow-delay="0.75s">
+                        <div class="sermons-image" onclick="openSermonModal(4)">
+                            <figure><a href="javascript:void(0)" class="image-anime" data-cursor-text="Voir"><img src="images/sermons-img-4.jpg" alt="Bâtir une Foi qui Déplace les Montagnes - Prédication"></a></figure>
+                            <div class="sermons-meta"><h3>24</h3><p>août</p></div>
+                            <!-- <div class="sermons-audio-icon"><a href="javascript:void(0)" onclick="event.stopPropagation(); playAudio('sermon4.mp3')"><img src="images/audio-play-icon.svg" alt="Écouter l'audio"></a></div> -->
+                            <div class="whatsapp-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Bâtir%20une%20Foi%22','_blank')">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                        </div>
+                        <div class="sermons-body">
+                            <div class="sermons-title"><h2>Bâtir une Foi qui Déplace les Montagnes</h2></div>
+                            <div class="sermons-list">
+                                <ul>
+                                    <li><i class="fa-solid fa-user"></i>Orateur : <span>Pasteur David Oyedepo</span></li>
+                                    <li><i class="fa-solid fa-tag"></i>Série : <span>Fondations de la Foi</span></li>
+                                </ul>
+                            </div>
+                            <div class="sermon-stats">
+                                <span><i class="fas fa-headphones"></i> 1.8k écoutes</span>
+                                <span><i class="fas fa-download"></i> 670 téléchargements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRÉDICATION 5 - enrichie -->
+                <div class="col-lg-4 col-md-6 sermon-item" data-title="plan de dieu" data-series="Ancrés en Christ">
+                    <div class="sermons-item wow fadeInUp" data-wow-delay="1s">
+                        <div class="sermons-image" onclick="openSermonModal(5)">
+                            <figure><a href="javascript:void(0)" class="image-anime" data-cursor-text="Voir"><img src="images/sermons-img-5.jpg" alt="Embrasser le Plan de Dieu pour Votre Vie - Prédication"></a></figure>
+                            <div class="sermons-meta"><h3>31</h3><p>août</p></div>
+                            <!-- <div class="sermons-audio-icon"><a href="javascript:void(0)" onclick="event.stopPropagation(); playAudio('sermon5.mp3')"><img src="images/audio-play-icon.svg" alt="Écouter l'audio"></a></div> -->
+                            <div class="whatsapp-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Plan%20de%20Dieu%22','_blank')">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                        </div>
+                        <div class="sermons-body">
+                            <div class="sermons-title"><h2>Embrasser le Plan de Dieu pour Votre Vie</h2></div>
+                            <div class="sermons-list">
+                                <ul>
+                                    <li><i class="fa-solid fa-user"></i>Orateur : <span>Pasteur David Oyedepo</span></li>
+                                    <li><i class="fa-solid fa-tag"></i>Série : <span>Ancrés en Christ</span></li>
+                                </ul>
+                            </div>
+                            <div class="sermon-stats">
+                                <span><i class="fas fa-headphones"></i> 2.2k écoutes</span>
+                                <span><i class="fas fa-download"></i> 780 téléchargements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRÉDICATION 6 - enrichie -->
+                <div class="col-lg-4 col-md-6 sermon-item" data-title="vrai disciple" data-series="Vie Chrétienne">
+                    <div class="sermons-item wow fadeInUp" data-wow-delay="1.25s">
+                        <div class="sermons-image" onclick="openSermonModal(6)">
+                            <figure><a href="javascript:void(0)" class="image-anime" data-cursor-text="Voir"><img src="images/sermons-img-6.jpg" alt="L'Appel à être un Vrai Disciple de Christ - Prédication"></a></figure>
+                            <div class="sermons-meta"><h3>07</h3><p>sept</p></div>
+                            <!-- <div class="sermons-audio-icon"><a href="javascript:void(0)" onclick="event.stopPropagation(); playAudio('sermon6.mp3')"><img src="images/audio-play-icon.svg" alt="Écouter l'audio"></a></div> -->
+                            <div class="whatsapp-badge" onclick="event.stopPropagation(); window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20la%20prédication%20%22Vrai%20Disciple%22','_blank')">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                        </div>
+                        <div class="sermons-body">
+                            <div class="sermons-title"><h2>L'Appel à être un Vrai Disciple de Christ</h2></div>
+                            <div class="sermons-list">
+                                <ul>
+                                    <li><i class="fa-solid fa-user"></i>Orateur : <span>Pasteur David Oyedepo</span></li>
+                                    <li><i class="fa-solid fa-tag"></i>Série : <span>Vie Chrétienne <span class="series-badge">6 prédications</span></span></li>
+                                </ul>
+                            </div>
+                            <div class="sermon-stats">
+                                <span><i class="fas fa-headphones"></i> 1.5k écoutes</span>
+                                <span><i class="fas fa-download"></i> 520 téléchargements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination interactive -->
+            <div class="col-lg-12">
+                <div class="page-pagination wow fadeInUp" data-wow-delay="0.5s">
+                    <ul class="pagination" id="pagination">
+                        <li><a href="javascript:void(0)" onclick="changePage('prev')"><i class="fa-solid fa-arrow-left-long"></i></a></li>
+                        <li class="active" id="page1"><a href="javascript:void(0)" onclick="loadPage(1)">1</a></li>
+                        <li id="page2"><a href="javascript:void(0)" onclick="loadPage(2)">2</a></li>
+                        <li id="page3"><a href="javascript:void(0)" onclick="loadPage(3)">3</a></li>
+                        <li id="page4"><a href="javascript:void(0)" onclick="loadPage(4)">4</a></li>
+                        <li id="page5"><a href="javascript:void(0)" onclick="loadPage(5)">5</a></li>
+                        <li><a href="javascript:void(0)" onclick="changePage('next')"><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Loader (caché par défaut) -->
+                <div id="loader" style="display: none; text-align: center; margin: 20px 0;">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Sermons End -->
+
+    <!-- MODALE POUR LES DÉTAILS DES PRÉDICATIONS -->
+    <div class="sermon-modal" id="sermonModal">
+        <div class="modal-content-sermon">
+            <button class="modal-close" onclick="closeSermonModal()">&times;</button>
+            <div id="sermonModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer Start -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="about-footer">
+                        <div class="footer-logo"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></div>
+                        <div class="about-footer-content"><p>christ en nous est une mission dédiée à l'éveil des consciences et au retour aux valeurs bibliques pour un impact éternel.</p></div>
+                        <div class="footer-social-links">
+                            <ul>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <div class="footer-links">
+                        <h3>Liens Rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="about.html">Notre Mission</a></li>
+                            <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère" target="_blank">Soutenir</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="https://wa.me/22384876466" target="_blank">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="footer-links">
+                        <h3>Nos Activités</h3>
+                        <ul>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Groupes%20de%20Soutien', '_blank'); return false;">Groupes de Soutien</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Événements%20Spéciaux', '_blank'); return false;">Événements Spéciaux</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Cultes%20en%20Ligne', '_blank'); return false;">Cultes en Ligne</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20le%20Suivi%20Pastoral', '_blank'); return false;">Suivi Pastoral</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20l\'Adoration%20Dominicale', '_blank'); return false;">Adoration Dominicale</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="footer-contact">
+                        <h3>Contactez-nous</h3>
+                        <div class="footer-contact-details">
+                            <div class="footer-info-box">
+                                <div class="icon-box"><i class="fab fa-whatsapp" style="font-size: 20px; color: #25D366;"></i></div>
+                                <div class="footer-info-box-content"><p><a href="https://wa.me/22384876466" target="_blank">+228 96 17 07 81</a></p></div>
+                            </div>
+                            <div class="footer-info-box">
+                                <div class="icon-box"><img src="images/icon-mail.svg" alt=""></div>
+                                <div class="footer-info-box-content"><p><a href="mailto:contact.spiritualiteprofonde@gmail.com">contact.spiritualiteprofonde@gmail.com</a></p></div>
+                            </div>
+                            <div class="footer-info-box">
+                                <div class="icon-box"><img src="images/icon-location.svg" alt=""></div>
+                                <div class="footer-info-box-content"><p>Lomé, Togo</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-copyright-text">
+                            <p>Copyright © 2025 christ en nous. Tous Droits Réservés.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-privacy-policy">
+                            <ul>
+                                <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20connaître%20les%20termes%20et%20conditions" target="_blank">Termes & Conditions</a></li>
+                                <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20connaître%20la%20politique%20de%20confidentialité" target="_blank">Politique de Confidentialité</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+	
+	<a href="https://wa.me/22384876466" target="_blank" class="whatsapp-flottant" title="Contactez-nous sur WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/validator.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.counterup.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/SmoothScroll.js"></script>
+    <script src="js/parallaxie.js"></script>
+    <script src="js/gsap.min.js"></script>
+    <script src="js/SplitText.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/jquery.mb.YTPlayer.min.js"></script>
+    <script src="js/plyr.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/function.js"></script>
+
+    <script>
+        // Initialisation de WOW.js
+        new WOW().init();
+
+        // Données des prédications pour la modale et la pagination
+        const sermonsData = {
+            1: {
+                title: "Commencer une Nouvelle Vie en Christ",
+                orateur: "Pasteur David Oyedepo",
+                date: "3 août 2025",
+                serie: "Fondations de la Foi",
+                description: "Dans cette prédication puissante, découvrez comment naître de nouveau et commencer une nouvelle vie en Christ. Basé sur Jean 3:3 et 2 Corinthiens 5:17.",
+                verset: "Si quelqu'un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici, toutes choses sont devenues nouvelles. - 2 Corinthiens 5:17",
+                points: [
+                    "Comprendre la nouvelle naissance",
+                    "Laisser derrière soi le passé",
+                    "Marcher dans la nouveauté de vie",
+                    "Les premiers pas du disciple"
+                ],
+                // audio: "sermon1.mp3",
+                // video: "sermon1.mp4"
+            },
+            2: {
+                title: "Vaincre les Défis de la Vie par la Prière",
+                orateur: "Pasteur David Oyedepo",
+                date: "10 août 2025",
+                serie: "Armes Spirituelles",
+                description: "Apprenez à utiliser la prière comme une arme puissante pour vaincre tous les défis de la vie. Une prédication basée sur Éphésiens 6:18 et Matthieu 21:22.",
+                verset: "Faites en tout temps par l'Esprit toutes sortes de prières et de supplications. - Éphésiens 6:18",
+                points: [
+                    "Les différents types de prière",
+                    "Persévérer dans la prière",
+                    "Prier avec autorité",
+                    "La prière qui déplace les montagnes"
+                ],
+                audio: "sermon2.mp3"
+            },
+            3: {
+                title: "Trouver l'Espérance au Milieu de la Tempête",
+                orateur: "Pasteur David Oyedepo",
+                date: "17 août 2025",
+                serie: "Ancrés en Christ",
+                description: "Une prédication réconfortante pour ceux qui traversent des moments difficiles. Découvrez comment garder l'espérance vivante même au cœur de la tempête.",
+                verset: "Nous sommes pressés de toutes parts, mais non pas réduits à l'extrémité ; dans la détresse, mais non dans le désespoir. - 2 Corinthiens 4:8",
+                points: [
+                    "Pourquoi Dieu permet les tempêtes",
+                    "L'espérance comme ancre de l'âme",
+                    "Jésus dans la barque",
+                    "Après la tempête, la paix"
+                ],
+                audio: "sermon3.mp3"
+            },
+            4: {
+                title: "Bâtir une Foi qui Déplace les Montagnes",
+                orateur: "Pasteur David Oyedepo",
+                date: "24 août 2025",
+                serie: "Fondations de la Foi",
+                description: "Comment développer une foi inébranlable qui peut déplacer les montagnes dans votre vie. Une étude approfondie d'Hébreux 11 et Matthieu 17:20.",
+                verset: "Si vous aviez de la foi comme un grain de sénevé, vous diriez à cette montagne: Transporte-toi d'ici là, et elle se transporterait. - Matthieu 17:20",
+                points: [
+                    "La foi vient de ce qu'on entend",
+                    "Agir sa foi",
+                    "Persévérer dans la foi",
+                    "Les héros de la foi"
+                ],
+                audio: "sermon4.mp3"
+            },
+            5: {
+                title: "Embrasser le Plan de Dieu pour Votre Vie",
+                orateur: "Pasteur David Oyedepo",
+                date: "31 août 2025",
+                serie: "Ancrés en Christ",
+                description: "Dieu a un plan précis pour votre vie. Découvrez comment discerner et embrasser pleinement le plan de Dieu pour vous.",
+                verset: "Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance. - Jérémie 29:11",
+                points: [
+                    "Dieu a un plan pour vous",
+                    "Discerner la volonté de Dieu",
+                    "Marcher dans son appel",
+                    "Surmonter les obstacles"
+                ],
+                audio: "sermon5.mp3"
+            },
+            6: {
+                title: "L'Appel à être un Vrai Disciple de Christ",
+                orateur: "Pasteur David Oyedepo",
+                date: "7 septembre 2025",
+                serie: "Vie Chrétienne",
+                description: "Qu'est-ce que cela signifie vraiment d'être un disciple de Jésus ? Une prédication qui appelle à un engagement radical.",
+                verset: "Puis il dit à tous: Si quelqu'un veut venir après moi, qu'il renonce à lui-même, qu'il se charge chaque jour de sa croix, et qu'il me suive. - Luc 9:23",
+                points: [
+                    "Renoncer à soi-même",
+                    "Prendre sa croix",
+                    "Suivre Jésus chaque jour",
+                    "Le prix du discipulat"
+                ],
+                audio: "sermon6.mp3"
+            }
+        };
+
+        // Ouvrir la modale d'une prédication
+        function openSermonModal(id) {
+            const s = sermonsData[id];
+            if (!s) return;
+            
+            const modal = document.getElementById('sermonModal');
+            const content = document.getElementById('sermonModalContent');
+            
+            let pointsHTML = '';
+            s.points.forEach(point => {
+                pointsHTML += `<li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: #25D366; margin-right: 10px;"></i>${point}</li>`;
+            });
+            
+            content.innerHTML = `
+                <h2 style="font-size: 28px; margin-bottom: 20px;">${s.title}</h2>
+                <div style="margin-bottom: 20px;">
+                    <span style="margin-right: 20px;"><i class="fas fa-user" style="color: #25D366;"></i> ${s.orateur}</span>
+                    <span style="margin-right: 20px;"><i class="fas fa-calendar" style="color: #25D366;"></i> ${s.date}</span>
+                    <span><i class="fas fa-tag" style="color: #25D366;"></i> ${s.serie}</span>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #25D366;">
+                    <p style="font-style: italic;">"${s.verset}"</p>
+                </div>
+                <p style="margin: 20px 0;">${s.description}</p>
+                <h3 style="margin: 20px 0 10px;">Points clés :</h3>
+                <ul style="list-style: none; padding: 0;">
+                    ${pointsHTML}
+                </ul>
+                <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+                    <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20l'audio%20de%20la%20prédication%20%22${encodeURIComponent(s.title)}%22" target="_blank" class="whatsapp-btn" style="padding: 12px 25px;">
+                        <i class="fab fa-whatsapp"></i> Recevoir l'audio
+                    </a>
+                    <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20le%20PDF%20de%20la%20prédication%20%22${encodeURIComponent(s.title)}%22" target="_blank" class="whatsapp-btn" style="padding: 12px 25px;">
+                        <i class="fab fa-whatsapp"></i> Recevoir le PDF
+                    </a>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSermonModal() {
+            document.getElementById('sermonModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fonction pour la pagination interactive
+        let currentPage = 1;
+        const totalPages = 5;
+
+        function loadPage(page) {
+            if (page < 1 || page > totalPages) return;
+            
+            // Afficher le loader
+            document.getElementById('loader').style.display = 'block';
+            
+            // Mettre à jour la classe active sur la pagination
+            for (let i = 1; i <= totalPages; i++) {
+                const pageEl = document.getElementById(`page${i}`);
+                if (pageEl) {
+                    if (i === page) {
+                        pageEl.classList.add('active');
+                    } else {
+                        pageEl.classList.remove('active');
+                    }
+                }
+            }
+            
+            // Simuler un chargement (dans un vrai site, vous feriez une requête AJAX)
+            setTimeout(() => {
+                // Changer le contenu des prédications selon la page
+                const sermonsGrid = document.getElementById('sermonsGrid');
+                
+                if (page === 1) {
+                    // Page 1 : afficher les 6 premières
+                    sermonsGrid.innerHTML = getSermonsHTML([1,2,3,4,5,6]);
+                } else if (page === 2) {
+                    // Page 2 : nouvelles prédications
+                    sermonsGrid.innerHTML = getSermonsHTML([7,8,9,10,11,12]);
+                } else if (page === 3) {
+                    // Page 3 : autres prédications
+                    sermonsGrid.innerHTML = getSermonsHTML([13,14,15,16,17,18]);
+                } else if (page === 4) {
+                    // Page 4
+                    sermonsGrid.innerHTML = getSermonsHTML([19,20,21,22,23,24]);
+                } else if (page === 5) {
+                    // Page 5
+                    sermonsGrid.innerHTML = getSermonsHTML([25,26,27,28,29,30]);
+                }
+                
+                // Cacher le loader
+                document.getElementById('loader').style.display = 'none';
+                
+                // Réinitialiser WOW pour les nouveaux éléments
+                new WOW().init();
+                
+                currentPage = page;
+            }, 500); // Délai pour simuler le chargement
+        }
+
+        function changePage(direction) {
+            if (direction === 'prev' && currentPage > 1) {
+                loadPage(currentPage - 1);
+            } else if (direction === 'next' && currentPage < totalPages) {
+                loadPage(currentPage + 1);
+            }
+        }
+
+        // Fonction pour générer le HTML des prédications (simulée)
+        function getSermonsHTML(ids) {
+            // Dans un vrai site, vous généreriez ces prédications à partir d'une base de données
+            // Ici, on retourne simplement les 6 premières prédications pour l'exemple
+            return document.querySelector('#sermonsGrid').innerHTML;
+        }
+
+        // Fonction pour jouer l'audio
+        function playAudio(src) {
+            alert('Lecture audio : ' + src + ' (Fonctionnalité à implémenter)');
+        }
+
+        // Fonction de recherche
+        function searchSermons() {
+            const searchTerm = document.getElementById('searchSermon').value.toLowerCase();
+            const items = document.querySelectorAll('.sermon-item');
+            
+            items.forEach(item => {
+                const title = item.dataset.title || '';
+                if (title.includes(searchTerm) || searchTerm === '') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Fermer la modale avec la touche Echap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSermonModal();
+            }
+        });
+
+        // Fermer la modale en cliquant sur l'overlay
+        document.getElementById('sermonModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSermonModal();
+            }
+        });
+
+        console.log('Page de prédications enrichie chargée avec succès !');
+    </script>
+</body>
+</html>

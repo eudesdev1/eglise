@@ -1,0 +1,34 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg 
+  width="250" 
+  height="60" 
+  viewBox="0 0 400 100" 
+  preserveAspectRatio="xMidYMid meet" 
+  xmlns="http://www.w3.org/2000/svg" 
+  role="img" 
+  aria-labelledby="titleDesc">
+  
+  <title id="titleDesc">Logo Christ en Nous - Spiritualité Profonde</title>
+  <desc>Logo stylisé avec icône d'église, un séparateur vertical, et le texte "Christ en Nous".</desc>
+  
+  <!-- Icône de l'église, redimensionnée et positionnée à gauche -->
+  <g id="icon" transform="translate(0, 5) scale(0.7)">
+    <rect x="0" y="52" width="100" height="4" fill="#FE6035" rx="2"></rect>
+    <path d="M10 52 L10 22 L50 2 L90 22 L90 52" fill="none" stroke="#FE6035" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M35 52 L35 32 A15 15 0 0 1 65 32 L65 52 Z" fill="#FE6035"></path>
+    <path d="M38 52 L38 34 A12 12 0 0 1 62 34 L62 52 Z" fill="#FFFFFF" opacity="0.1"></path>
+    <rect x="47.5" y="-12" width="5" height="16" fill="#FE6035" rx="1"></rect>
+    <rect x="40" y="-3" width="20" height="5" fill="#FE6035" rx="1"></rect>
+    <path d="M20 28 L50 12 L80 28" fill="none" stroke="#FE6035" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+
+  <!-- Séparateur vertical pour une touche d'élégance -->
+  <line x1="90" y1="20" x2="90" y2="80" stroke="white" stroke-width="2" opacity="0.5"/>
+
+  <!-- Texte, avec typographie soignée et alignement à gauche -->
+  <g id="text" transform="translate(110, 0)">
+    <text x="0" y="42" font-family="Fira Sans Condensed, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="32px" fill="white" letter-spacing="2">CHRIST</text>
+    <text x="0" y="77" font-family="Fira Sans Condensed, Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28px" fill="white" letter-spacing="2" opacity="0.9">EN NOUS</text>
+  </g>
+
+</svg>

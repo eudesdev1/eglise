@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Études Bibliques - christ en nous</title>
+    <meta name="description" content="Découvrez en détail nos activités. Plongez au cœur de nos études bibliques, conçues pour affermir votre foi et votre connaissance des Saintes Écritures.">
+    <meta name="keywords" content="détail, activité, ministère, étude biblique, enseignement, christ en nous">
+    <meta name="author" content="christ en nous">
+    
+    <link rel="shortcut icon" type="image/x-icon" href="images/favico.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="css/slicknav.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/swiper-bundle.min.css">
+    <link href="css/all.css" rel="stylesheet" media="screen">
+    <link href="css/animate.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/mousecursor.css">
+    <link rel="stylesheet" href="css/plyr.css">
+    <link href="css/custom.css" rel="stylesheet" media="screen">
+    
+    <style>
+        /* Styles additionnels pour améliorer l'expérience */
+        .whatsapp-link, 
+        .btn-whatsapp,
+        a[href*="wa.me"] {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .whatsapp-link:hover, 
+        .btn-whatsapp:hover,
+        a[href*="wa.me"]:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: #128C7E;
+            color: white;
+        }
+        
+        /* Bouton de partage WhatsApp */
+        .share-whatsapp {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .share-whatsapp:hover {
+            background: #128C7E;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Badge WhatsApp pour les événements */
+        .whatsapp-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #25D366;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            z-index: 10;
+        }
+        
+        .whatsapp-badge i {
+            margin-right: 5px;
+        }
+        
+        /* Modal de contact rapide */
+        .quick-contact-modal {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+            width: 300px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .quick-contact-header {
+            background: #075E54;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quick-contact-header h5 {
+            margin: 0;
+            font-size: 16px;
+        }
+        
+        .quick-contact-header .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .quick-contact-body {
+            padding: 15px;
+        }
+        
+        .quick-contact-btn {
+            display: block;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-contact-btn:hover {
+            background: #128C7E;
+            color: white;
+        }
+        
+        .presence-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #25D366;
+            border-radius: 50%;
+            margin-left: 5px;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        /* Horaires d'ouverture WhatsApp */
+        .whatsapp-hours {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .whatsapp-hours i {
+            color: #25D366;
+            margin-right: 3px;
+        }
+        
+        /* Message pré-enregistré pour chaque activité */
+        .quick-message {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-message:hover {
+            background: #e0e0e0;
+        }
+        
+        .quick-message i {
+            color: #25D366;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader Start -->
+    <div class="preloader"><div class="loading-container"><div class="loading"></div><div id="loading-icon"><img src="images/leloader.svg" alt="Chargement..."></div></div></div>
+    <!-- Preloader End -->
+
+    <!-- Début de l'En-tête -->
+<header class="main-header">
+    <div class="header-sticky">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <!-- Logo du site -->
+                <a class="navbar-brand" href="index.html"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></a>
+                
+                <!-- Menu principal pour ordinateurs -->
+                <div class="collapse navbar-collapse main-menu">
+                    <div class="nav-menu-wrapper">
+                        <ul class="navbar-nav mr-auto" id="menu">
+                            
+                            <!-- Élément de menu : Accueil (avec sous-menu) -->
+                            <li class="nav-item submenu"><a class="nav-link" href="index.html">Accueil</a>
+                                <ul class="sub-menu">
+                                    <li class="nav-item"><a class="nav-link" href="index-2.html">Accueil - Image</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="index-video.html">Accueil - Vidéo</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="index-slider.html">Accueil - Carrousel</a></li>
+                                </ul>
+                            </li>
+                            
+                            <!-- Élément de menu : À Propos -->
+                            <li class="nav-item"><a class="nav-link" href="about.html">À Propos</a></li>
+                            
+                            <!-- Élément de menu : Nos Activités -->
+                            <li class="nav-item"><a class="nav-link" href="service.html">Nos Activités</a></li>
+                            
+                            <!-- Élément de menu : Pages (avec sous-menu) -->
+                            <li class="nav-item submenu"><a class="nav-link" href="#">Pages</a>
+                                <ul>                                        
+                                    <li class="nav-item"><a class="nav-link" href="service-single.html">Détails d'une Activité</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="blog-single.html">Détails d'un Article</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="sermons.html">Prédications</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="sermons-single.html">Détails d'une Prédication</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campaign.html">Campagnes</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campaign-single.html">Détails d'une Campagne</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="ministries.html">Ministères</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="ministry-single.html">Détails d'un Ministère</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="pastor.html">Pasteur</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galerie</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="404.html">Erreur 404</a></li>
+                                </ul>
+                            </li>
+                            
+                            <!-- Élément de menu : Contact -->
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            
+                            <!-- Élément de menu mis en avant : Faire un Don - MODIFIÉ : Redirection WhatsApp -->
+                            <li class="nav-item highlighted-menu"><a class="nav-link whatsapp-link" href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20faire%20un%20don%20pour%20le%20ministère%20christ%20en%20nous.%20Pouvez-vous%20me%20guider%20?" target="_blank"><i class="fab fa-whatsapp"></i> Faire un Don</a></li>                               
+                        </ul>
+                    </div>
+                    
+                    <!-- Boutons d'action à droite du menu - MODIFIÉ : Tous sur WhatsApp -->
+                    <div class="header-btn d-inline-flex align-items-center">
+                        <a href="https://wa.me/22384876466" target="_blank" class="btn-default btn-whatsapp mx-3 whatsapp-pulse"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère%20christ%20en%20nous.%20Parlez-moi%20des%20options%20de%20soutien." target="_blank" class="btn-default whatsapp-link"><i class="fab fa-whatsapp"></i> Soutenir</a>
+                    </div>
+                </div>
+                
+                <!-- Bouton pour afficher le menu sur mobile (hamburger) -->
+                <div class="navbar-toggle"></div>
+            </div>
+        </nav>
+        
+        <!-- Conteneur pour le menu qui s'affichera sur mobile -->
+        <div class="responsive-menu"></div>
+    </div>
+</header>
+<!-- Fin de l'En-tête -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12">
+                    <div class="page-header-box">
+                        <h1 class="text-anime-style-2" data-cursor="-opaque">Études Bibliques</h1>
+                        <!-- Fil d'Ariane SUPPRIMÉ comme demandé -->
+                        
+                        <!-- AJOUT : Bouton de partage WhatsApp -->
+                        <div class="mt-3">
+                            <a href="https://wa.me/?text=Découvrez%20nos%20études%20bibliques%20-%20christ%20en%20nous%20https%3A%2F%2Fchristennous.org%2Fetudes-bibliques" target="_blank" class="share-whatsapp" onclick="shareOnWhatsApp()">
+                                <i class="fab fa-whatsapp"></i> Partager cette page
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Page Service Single Start -->
+    <div class="page-service-single">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="service-single-content">
+                        <!-- Slider d'images de l'activité -->
+                        <div class="service-single-slider position-relative">
+                            <!-- AJOUT : Badge WhatsApp sur le slider -->
+                            <div class="whatsapp-badge">
+                                <i class="fab fa-whatsapp"></i> Disponible sur WhatsApp
+                            </div>
+                            <div class="swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide"><div class="service-slider-image"><figure><img src="images/service-single-img.jpg" alt="Étude biblique en groupe"></figure></div></div>
+                                    <div class="swiper-slide"><div class="service-slider-image"><figure><img src="images/personne-lire-bible.jpg" alt="Personne étudiant la Bible"></figure></div></div>
+                                </div>
+                                <div class="service-single-btn"><div class="service-single-button-prev"></div><div class="service-single-button-next"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Contenu principal de l'activité -->
+                        <div class="service-entry">
+                            <h2 class="text-anime-style-2" data-cursor="-opaque">Plongez dans la Richesse de la Parole de Dieu</h2>
+                            <p class="wow fadeInUp" data-wow-delay="0.2s">"Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier." (Psaume 119:105). Nos sessions d'études bibliques sont conçues pour vous aider à approfondir votre compréhension des Saintes Écritures et à appliquer leurs vérités éternelles à votre vie quotidienne.</p>
+                            <p class="wow fadeInUp" data-wow-delay="0.4s">Que vous soyez un nouveau croyant ou que vous marchiez avec le Seigneur depuis des années, vous trouverez un lieu pour apprendre, partager et grandir dans la connaissance de Celui qui vous a créé.</p>
+                            
+                            <!-- AJOUT : Messages rapides WhatsApp pour cette activité -->
+                            <div class="quick-message wow fadeInUp" data-wow-delay="0.5s" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20suis%20intéressé%20par%20les%20études%20bibliques.%20Pouvez-vous%20me%20donner%20plus%20d\'informations%20?', '_blank')">
+                                <i class="fab fa-whatsapp"></i> <strong>Poser une question sur cette étude</strong> - Cliquez pour démarrer une conversation
+                            </div>
+                            
+                            <h3 class="wow fadeInUp mt-4">Ce que vous découvrirez :</h3>
+                            <ul class="wow fadeInUp" data-wow-delay="0.6s">
+                                <li>Une exploration approfondie des livres de la Bible</li>
+                                <li>Des clés pour une application pratique dans votre vie</li>
+                                <li>Un environnement d'échange et de partage fraternel</li>
+                                <li>Des réponses à vos questions dans un cadre bienveillant</li>
+                            </ul>
+                            
+                            <!-- AJOUT : Bouton d'inscription WhatsApp -->
+                            <div class="text-center my-4 wow fadeInUp" data-wow-delay="0.8s">
+                                <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20m\'inscrire%20aux%20études%20bibliques.%20Merci%20de%20me%20fournir%20les%20informations%20nécessaires." target="_blank" class="btn-default btn-whatsapp" style="background: #25D366; color: white; padding: 15px 30px; font-size: 18px;">
+                                    <i class="fab fa-whatsapp"></i> S'inscrire aux études bibliques
+                                </a>
+                                <div class="whatsapp-hours mt-2">
+                                    <i class="fab fa-whatsapp"></i> Réponse sous 24h | Lundi - Samedi : 8h - 20h
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ spécifique à l'activité - MODIFIÉ : Ajout de liens WhatsApp -->
+                        <div class="service-single-faqs">
+                            <div class="section-title"><h2 class="text-anime-style-2" data-cursor="-opaque">Questions Fréquentes</h2></div>
+                            <div class="core-value-faqs-accordion" id="accordion">
+                                <div class="accordion-item wow fadeInUp">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true">
+                                            Dois-je avoir des connaissances bibliques pour participer ?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordion">
+                                        <div class="accordion-body">
+                                            <p>Absolument pas ! Nos études sont ouvertes à tous les niveaux. Le plus important est d'avoir un cœur désireux d'apprendre.</p>
+                                            <a href="https://wa.me/22384876466?text=Bonjour,%20j\'ai%20une%20question%20sur%20l\'étude%20biblique%20:%20Dois-je%20avoir%20des%20connaissances%20préalables%20?" target="_blank" class="small text-success">
+                                                <i class="fab fa-whatsapp"></i> Poser une question complémentaire
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.25s">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false">
+                                            Que dois-je apporter ?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordion">
+                                        <div class="accordion-body">
+                                            <p>Apportez simplement votre Bible, un carnet de notes et un cœur ouvert. Nous fournissons le reste !</p>
+                                            <a href="https://wa.me/22384876466?text=Bonjour,%20j\'aimerais%20savoir%20si%20vous%20fournissez%20des%20Bibles%20pour%20ceux%20qui%20n\'en%20ont%20pas%20?" target="_blank" class="small text-success">
+                                                <i class="fab fa-whatsapp"></i> Demander plus de détails
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.5s">
+                                    <h2 class="accordion-header" id="headingThree">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false">
+                                            Comment la communion est-elle encouragée ?
+                                        </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordion">
+                                        <div class="accordion-body">
+                                            <p>À travers des groupes de prière, des études bibliques et des événements fraternels, nous créons des espaces où des liens authentiques peuvent se tisser et se renforcer.</p>
+                                            <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20rejoindre%20un%20groupe%20de%20prière.%20Comment%20faire%20?" target="_blank" class="small text-success">
+                                                <i class="fab fa-whatsapp"></i> Rejoindre un groupe
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.75s">
+                                    <h2 class="accordion-header" id="headingfour">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsefour" aria-expanded="false">
+                                            Quelle est l'importance de la croissance spirituelle ?
+                                        </button>
+                                    </h2>
+                                    <div id="collapsefour" class="accordion-collapse collapse" aria-labelledby="headingfour" data-bs-parent="#accordion">
+                                        <div class="accordion-body">
+                                            <p>Elle est essentielle pour devenir plus semblable à Christ. Nous la favorisons par un enseignement biblique solide, le discipulat et la prière.</p>
+                                            <a href="https://wa.me/22384876466?text=Bonjour,%20je%20voudrais%20être%20accompagné%20dans%20ma%20croissance%20spirituelle.%20Pouvez-vous%20m\'aider%20?" target="_blank" class="small text-success">
+                                                <i class="fab fa-whatsapp"></i> Demander un accompagnement
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="1s">
+                                    <h2 class="accordion-header" id="headingfive">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsefive" aria-expanded="false">
+                                            Les études sont-elles disponibles en ligne ?
+                                        </button>
+                                    </h2>
+                                    <div id="collapsefive" class="accordion-collapse collapse" aria-labelledby="headingfive" data-bs-parent="#accordion">
+                                        <div class="accordion-body">
+                                            <p>Oui, la plupart de nos sessions sont également diffusées en direct. Consultez notre programme pour plus de détails.</p>
+                                            <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20le%20lien%20des%20études%20en%20ligne.%20Merci%20!" target="_blank" class="small text-success">
+                                                <i class="fab fa-whatsapp"></i> Recevoir les liens
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AJOUT : Section Témoignages avec WhatsApp -->
+                        <div class="testimonials-section mt-5">
+                            <div class="section-title">
+                                <h2 class="text-anime-style-2" data-cursor="-opaque">Ce qu'ils disent</h2>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="testimonial-card p-3 border rounded">
+                                        <p class="fst-italic">"Ces études ont transformé ma compréhension de la Bible. Je recommande vivement !"</p>
+                                        <p class="mb-0"><strong>Marie K.</strong></p>
+                                        <small class="text-success"><i class="fab fa-whatsapp"></i> Témoignage reçu via WhatsApp</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="testimonial-card p-3 border rounded">
+                                        <p class="fst-italic">"L'équipe est très disponible sur WhatsApp pour répondre à toutes mes questions."</p>
+                                        <p class="mb-0"><strong>Jean-Paul D.</strong></p>
+                                        <small class="text-success"><i class="fab fa-whatsapp"></i> Contacté via WhatsApp</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="service-sidebar">
+                        <!-- AJOUT : Carte de présence WhatsApp -->
+                        <div class="whatsapp-presence-card bg-light p-3 mb-4 rounded wow fadeInUp">
+                            <div class="d-flex align-items-center">
+                                <div class="position-relative me-3">
+                                    <i class="fab fa-whatsapp fa-3x" style="color: #25D366;"></i>
+                                    <span class="presence-indicator"></span>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">Nous sommes en ligne</h5>
+                                    <p class="mb-0 small">Réponse généralement sous <strong>quelques minutes</strong></p>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="text-center">
+                                <a href="https://wa.me/22384876466" target="_blank" class="btn btn-success w-100">
+                                    <i class="fab fa-whatsapp"></i> Démarrer une conversation
+                                </a>
+                                <p class="small text-muted mt-2"><i class="far fa-clock"></i> Lun-Sam: 8h-20h | Dim: 14h-18h</p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-catagery-list wow fadeInUp">
+                            <h3>Nos Autres Activités</h3>
+                            <ul>
+                                <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20les%20Cultes%20d\'Adoration', '_blank'); return false;">Cultes d'Adoration <i class="fab fa-whatsapp float-end text-success"></i></a></li>
+                                <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20les%20Groupes%20de%20Prière', '_blank'); return false;">Groupes de Prière <i class="fab fa-whatsapp float-end text-success"></i></a></li>
+                                <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20l\'Évangélisation', '_blank'); return false;">Évangélisation <i class="fab fa-whatsapp float-end text-success"></i></a></li>
+                                <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20le%20Ministère%20de%20Guérison', '_blank'); return false;">Ministère de Guérison <i class="fab fa-whatsapp float-end text-success"></i></a></li>
+                                <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20le%20Suivi%20Pastoral', '_blank'); return false;">Suivi Pastoral <i class="fab fa-whatsapp float-end text-success"></i></a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- AJOUT : CTA pour les besoins de prière -->
+                        <div class="prayer-request-card bg-light p-4 mb-4 rounded wow fadeInUp" data-wow-delay="0.15s">
+                            <h4 class="mb-3"><i class="fas fa-praying-hands text-success"></i> Besoin de prière ?</h4>
+                            <p>Notre équipe de prière est disponible pour intercéder pour vous.</p>
+                            <a href="https://wa.me/22384876466?text=Bonjour,%20j\'ai%20une%20demande%20de%20prière%20:%20(veuillez%20décrire%20votre%20besoin)" target="_blank" class="btn btn-outline-success w-100">
+                                <i class="fab fa-whatsapp"></i> Envoyer une demande
+                            </a>
+                        </div>
+                        
+                        <div class="sidebar-cta-box wow fadeInUp" data-wow-delay="0.25s">
+                            <div class="cta-contact-item">
+                                <div class="icon-box"><img src="images/icon-sidebar-cta.svg" alt=""></div>
+                                <div class="cta-contact-content">
+                                    <h2>Nous Sommes là pour Vous</h2>
+                                    <p>Besoin d'aide ou de conseils ? Nous sommes là pour vous accompagner avec soutien et prière. Contactez-nous.</p>
+                                </div>
+                                <div class="cta-contact-btn">
+                                    <!-- MODIFIÉ : Redirection WhatsApp -->
+                                    <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20être%20contacté%20par%20un%20conseiller%20pastoral" target="_blank" class="btn-default btn-highlighted"><i class="fab fa-whatsapp"></i> Contactez-nous</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AJOUT : Newsletter WhatsApp -->
+                        <div class="whatsapp-newsletter mt-4 p-3 border rounded wow fadeInUp" data-wow-delay="0.35s">
+                            <h5><i class="fab fa-whatsapp text-success"></i> Recevoir les actualités</h5>
+                            <p class="small">Inscrivez-vous pour recevoir nos prochaines études sur WhatsApp</p>
+                            <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20recevoir%20les%20actualités%20du%20ministère%20par%20WhatsApp" target="_blank" class="btn btn-sm btn-success w-100">
+                                <i class="fab fa-whatsapp"></i> S'abonner
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Service Single End -->
+
+    <!-- Footer Start - MODIFIÉ : Ajout de WhatsApp sur tous les liens -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="about-footer">
+                        <div class="footer-logo"><img src="images/logo-christ-en-nous.svg" alt="Logo christ en nous"></div>
+                        <div class="about-footer-content"><p>christ en nous est une mission dédiée à l'éveil des consciences et au retour aux valeurs bibliques pour un impact éternel.</p></div>
+                        <div class="footer-social-links">
+                            <ul>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                                <li><a href="https://wa.me/22384876466" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <div class="footer-links">
+                        <h3>Liens Rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="about.html">Notre Mission</a></li>
+                            <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20soutenir%20le%20ministère." target="_blank">Soutenir</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="https://wa.me/22384876466" target="_blank">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="footer-links">
+                        <h3>Nos Activités</h3>
+                        <ul>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Groupes%20de%20Soutien', '_blank'); return false;">Groupes de Soutien</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Événements%20Spéciaux', '_blank'); return false;">Événements Spéciaux</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20les%20Cultes%20en%20Ligne', '_blank'); return false;">Cultes en Ligne</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20le%20Suivi%20Pastoral', '_blank'); return false;">Suivi Pastoral</a></li>
+                            <li><a href="#" onclick="window.open('https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20des%20infos%20sur%20l\'Adoration%20Dominicale', '_blank'); return false;">Adoration Dominicale</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="footer-contact">
+                        <h3>Contactez-nous</h3>
+                        <div class="footer-contact-details">
+                            <div class="footer-info-box">
+                                <div class="icon-box"><i class="fab fa-whatsapp" style="font-size: 20px; color: #25D366;"></i></div>
+                                <div class="footer-info-box-content"><p><a href="https://wa.me/22384876466" target="_blank">+228 96 17 07 81</a></p></div>
+                            </div>
+                            <div class="footer-info-box">
+                                <div class="icon-box"><img src="images/icon-mail.svg" alt=""></div>
+                                <div class="footer-info-box-content"><p><a href="mailto:contact.spiritualiteprofonde@gmail.com"></a></p></div>
+                            </div>
+                            <div class="footer-info-box">
+                                <div class="icon-box"><img src="images/icon-location.svg" alt=""></div>
+                                <div class="footer-info-box-content"><p>Lomé, Togo</p></div>
+                            </div>
+                            <!-- AJOUT : QR Code WhatsApp (optionnel) -->
+                            <div class="text-center mt-3">
+                                <small class="text-muted"><i class="fab fa-whatsapp text-success"></i> Scannez pour nous contacter</small>
+                                <div class="mt-2">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://wa.me/22384876466" alt="QR Code WhatsApp" class="img-fluid" style="width: 80px; height: 80px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-copyright-text">
+                            <p>Copyright © 2025 christ en nous. Tous Droits Réservés.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div class="footer-privacy-policy">
+                            <ul>
+                                <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20connaître%20les%20termes%20et%20conditions" target="_blank">Termes & Conditions</a></li>
+                                <li><a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20connaître%20la%20politique%20de%20confidentialité" target="_blank">Politique de Confidentialité</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+    
+    <!-- AJOUT : Floating WhatsApp avec modal -->
+    <div class="floating-whatsapp" id="floatingWhatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+    
+    <!-- AJOUT : Modal de contact rapide -->
+    <div class="quick-contact-modal" id="quickContactModal">
+        <div class="quick-contact-header">
+            <h5><i class="fab fa-whatsapp"></i> Contact rapide</h5>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="quick-contact-body">
+            <p><i class="fas fa-circle text-success presence-indicator"></i> Nous sommes en ligne</p>
+            <a href="https://wa.me/22384876466" target="_blank" class="quick-contact-btn">
+                <i class="fab fa-whatsapp"></i> Démarrer la conversation
+            </a>
+            <hr>
+            <p class="small mb-2"><strong>Messages rapides :</strong></p>
+            <a href="https://wa.me/22384876466?text=Bonjour,%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20activités" target="_blank" class="d-block small text-dark mb-2">
+                <i class="fab fa-whatsapp text-success"></i> En savoir plus
+            </a>
+            <a href="https://wa.me/22384876466?text=Bonjour,%20je%20voudrais%20faire%20un%20don" target="_blank" class="d-block small text-dark mb-2">
+                <i class="fab fa-whatsapp text-success"></i> Faire un don
+            </a>
+            <a href="https://wa.me/22384876466?text=Bonjour,%20j\'ai%20besoin%20de%20prières" target="_blank" class="d-block small text-dark">
+                <i class="fab fa-whatsapp text-success"></i> Demande de prière
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts améliorés -->
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/validator.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.counterup.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/SmoothScroll.js"></script>
+    <script src="js/parallaxie.js"></script>
+    <script src="js/gsap.min.js"></script>
+    <script src="js/SplitText.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/jquery.mb.YTPlayer.min.js"></script>
+    <script src="js/plyr.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/function.js"></script>
+    
+    <script>
+        // Initialisation des animations
+        new WOW().init();
+        
+        // Fonction pour partager sur WhatsApp
+        function shareOnWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent("Découvrez nos études bibliques - christ en nous");
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+        }
+        
+        // Gestion du modal de contact rapide
+        const floatingBtn = document.getElementById('floatingWhatsapp');
+        const modal = document.getElementById('quickContactModal');
+        
+        floatingBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'block';
+            }
+        });
+        
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+        
+        // Fermer le modal en cliquant ailleurs
+        document.addEventListener('click', function(e) {
+            if (!modal.contains(e.target) && !floatingBtn.contains(e.target)) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Animation de présence aléatoire (simulation)
+        setInterval(function() {
+            const indicators = document.querySelectorAll('.presence-indicator');
+            indicators.forEach(ind => {
+                if (Math.random() > 0.8) {
+                    ind.style.animation = 'none';
+                    setTimeout(() => {
+                        ind.style.animation = 'blink 1.5s infinite';
+                    }, 100);
+                }
+            });
+        }, 30000);
+        
+        // Compteur de messages WhatsApp (simulé)
+        const messageCount = document.createElement('span');
+        messageCount.className = 'badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill';
+        messageCount.style.fontSize = '10px';
+        messageCount.textContent = '3';
+        floatingBtn.style.position = 'relative';
+        floatingBtn.appendChild(messageCount);
+        
+        // Analytics pour suivre les clics WhatsApp
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('WhatsApp link clicked:', this.href);
+                // Ici vous pouvez ajouter du code pour envoyer des analytics
+            });
+        });
+        
+        // Message de bienvenue automatique (après 30 secondes)
+        setTimeout(function() {
+            if (!sessionStorage.getItem('whatsappModalShown')) {
+                modal.style.display = 'block';
+                sessionStorage.setItem('whatsappModalShown', 'true');
+                
+                // Auto-hide après 10 secondes
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 10000);
+            }
+        }, 30000);
+        
+        // Animation de pulsation pour le bouton flottant
+        setInterval(function() {
+            floatingBtn.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                floatingBtn.style.transform = 'scale(1)';
+            }, 200);
+        }, 5000);
+        
+        // Gestion des erreurs de chargement d'images
+        document.querySelectorAll('img').forEach(img => {
+            img.onerror = function() {
+                console.log('Image failed to load:', this.src);
+                // Remplacer par une image par défaut si nécessaire
+                if (!this.src.includes('placeholder')) {
+                    this.src = 'images/placeholder.jpg';
+                }
+            };
+        });
+        
+        // Mise à jour dynamique du statut en ligne
+        function updateOnlineStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const day = now.getDay(); // 0 = Dimanche, 6 = Samedi
+            
+            let isOnline = false;
+            
+            if (day >= 1 && day <= 5 && hour >= 8 && hour < 20) { // Lundi-Vendredi 8h-20h
+                isOnline = true;
+            } else if (day === 6 && hour >= 8 && hour < 20) { // Samedi 8h-20h
+                isOnline = true;
+            } else if (day === 0 && hour >= 14 && hour < 18) { // Dimanche 14h-18h
+                isOnline = true;
+            }
+            
+            document.querySelectorAll('.presence-indicator').forEach(ind => {
+                ind.style.background = isOnline ? '#25D366' : '#999';
+                ind.title = isOnline ? 'En ligne' : 'Hors ligne';
+            });
+        }
+        
+        updateOnlineStatus();
+        setInterval(updateOnlineStatus, 60000); // Mise à jour toutes les minutes
+    </script>
+</body>
+</html>
